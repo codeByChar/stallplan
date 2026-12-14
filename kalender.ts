@@ -46,9 +46,19 @@ Deno.serve(async (req) => {
   const swaps: Record<string, string> = {};
   for (const r of sw ?? []) swaps[r.id] = r.data?.who;
 
+  // Zeiträume: "Ben macht Füttern vom ... bis ..."
+  const { data: zr } = await sb.from("docs").select("data").eq("coll", "zeitraum");
+  const zeit = (zr ?? []).map((r) => r.data).filter((z) => z && people.includes(z.who));
+  const zFor = (t: Task, d: string) => {
+    let best: any = null;
+    for (const z of zeit) if (z.von <= d && d <= z.bis && (z.task === "*" || z.task === t.id) && (!best || String(z.at) > String(best.at))) best = z;
+    return best?.who as string | undefined;
+  };
+
   const due = (t: Task, d: string) => { const n = diff(t.start, d); return n >= 0 && n % Math.max(1, t.every | 0) === 0; };
   const who = (t: Task, d: string) => {
     if (swaps[d + "_" + t.id]) return swaps[d + "_" + t.id];
+    const z = zFor(t, d); if (z) return z;
     if (!people.length) return "";
     const occ = Math.floor(diff(t.start, d) / Math.max(1, t.every | 0));
     const i = Math.floor(occ / Math.max(1, t.rot | 0));

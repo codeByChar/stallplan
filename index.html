@@ -23,6 +23,8 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:0 16px;background:var(--yolk2);font-weight:500}
 button.pri{background:var(--ink);color:var(--bg)}
 textarea{font:inherit;font-size:16px;color:inherit;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);width:100%;min-height:96px;resize:vertical}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;text-align:left;line-height:40px}
+input::-webkit-date-and-time-value{text-align:left}
 input,select{min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);width:100%}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:18px}
@@ -110,6 +112,7 @@ header label{display:flex;gap:8px;align-items:center;font-weight:500;margin-bott
    <div class="big" id="eN">0</div>
    <button id="ePlus" class="pri" aria-label="Ein Ei mehr">+</button>
   </div>
+  <div id="layToday"></div>
  </div>
  <div class="stats">
   <div class="card stat"><div class="mut sm">Hühner</div><div class="big" id="sH">–</div></div>
@@ -147,6 +150,7 @@ header label{display:flex;gap:8px;align-items:center;font-weight:500;margin-bott
 <section id="plan" hidden>
  <h2>Dienstplan</h2>
  <div class="pday now" id="wkBox"><h3>Wer ist gerade dran?</h3><div class="wk" id="wk"></div></div>
+ <div class="pday" id="zrBox"><h3 style="color:var(--ink)">Zeiträume</h3><p class="mut sm" style="margin:0 10px 6px">Feste Absprachen, z. B. „Ben macht Füttern vom 20. bis 27.12.“. Danach läuft der Plan normal weiter.</p><div class="wk" id="zrList"></div><button data-zr style="margin:8px 10px 4px;width:calc(100% - 20px)">+ Zeitraum eintragen</button></div>
  <div class="row" style="margin-top:18px;justify-content:space-between"><h3>Nächste 14 Tage</h3><label class="row sm" style="gap:8px"><input type="checkbox" id="onlyMe" style="width:22px;min-height:22px"> Nur meine</label></div>
  <p class="mut sm" style="margin:4px 0 0">Tippe auf einen Dienst, um zu tauschen.</p>
  <div id="days"></div>
@@ -161,12 +165,14 @@ header label{display:flex;gap:8px;align-items:center;font-weight:500;margin-bott
 <section id="eier" hidden>
  <h2>Eier</h2>
  <div id="ePause"></div>
+ <div class="card" style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><h3>Wer hat gelegt?</h3><input type="date" id="layD" aria-label="Tag" style="width:auto"></div><p class="mut sm" style="margin:4px 0 0">Antippen, wer an diesem Tag gelegt hat. Das Ei wird mitgezählt. Nochmal tippen nimmt es zurück.</p><div id="layEier"></div></div>
  <div class="stats" style="margin-top:0;grid-template-columns:repeat(3,minmax(0,1fr))">
   <div class="card stat"><div class="mut sm">Diesen Monat</div><div class="big" id="eM">–</div></div>
   <div class="card stat"><div class="mut sm">Letzter Monat</div><div class="big" id="eL">–</div></div>
   <div class="card stat"><div class="mut sm">Ø pro Tag (30 T.)</div><div class="big" id="eA">–</div></div>
  </div>
  <div class="card" style="margin-top:12px"><h3>Letzte 14 Tage</h3><div class="bars" id="bars"></div></div>
+ <div class="card" style="margin-top:12px"><h3>Wer legt wie oft?</h3><p class="mut sm" style="margin:4px 0 6px">Letzte 14 Tage, links alt, rechts heute. Zählt nur, wenn ihr antippt, wer gelegt hat.</p><div id="layStats"></div></div>
  <form class="card grid" id="fEgg" style="margin-top:12px">
   <h3>Tag nachtragen oder korrigieren</h3>
   <div class="row"><input type="date" id="egD" style="flex:1 1 160px" required><input type="number" id="egN" min="0" inputmode="numeric" placeholder="Anzahl" style="flex:1 1 100px" required><button class="pri">Speichern</button></div>
@@ -194,12 +200,43 @@ header label{display:flex;gap:8px;align-items:center;font-weight:500;margin-bott
 .nf a.btn{justify-content:center;font-size:17px}
 #ov ol{margin:0;padding-left:22px}#ov ol li{margin:4px 0}
 .nfe{display:grid;gap:8px;padding:12px;border:1.5px solid var(--line);border-radius:14px}
+.layg{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin-top:8px}
+.lay{display:grid;justify-items:center;gap:4px;background:transparent;padding:6px 2px;min-height:0;font-size:13px;font-weight:400;border-radius:14px}
+.lay .hen-av{width:48px;height:48px;opacity:.5;filter:grayscale(.6)}
+.lay.on{background:var(--yolk2)}
+.lay.on .hen-av{opacity:1;filter:none;border:3px solid var(--ok)}
+.lay span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1.5px solid var(--line)}
+.lrow .hen-av{width:36px;height:36px}
+.dots{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px;margin-top:4px}
+.dots i{aspect-ratio:1;border-radius:3px;background:var(--line)}
+.dots i.y{background:var(--ok)}
+.layg.big{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.layg.big .hen-av{width:64px;height:64px}
+.layg.big .lay{font-size:15px}
+.hop{position:fixed;z-index:30;pointer-events:none;margin:0;opacity:1!important;filter:none!important;animation:hop .6s ease-out}
+@keyframes hop{0%,100%{transform:translateY(0)}30%{transform:translateY(-14px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}}
+.eggpop{position:fixed;z-index:31;pointer-events:none;width:28px;height:36px;transform:translateX(-50%);animation:eggpop 1.2s ease-out forwards}
+.eggpop b{position:absolute;left:32px;top:2px;font:500 18px Jost,sans-serif;color:var(--ok)}
+@keyframes eggpop{0%{transform:translate(-50%,-14px) scale(.3);opacity:0}25%{transform:translate(-50%,12px) scale(1);opacity:1}40%{transform:translate(-50%,8px) scale(1.08,.9)}55%{transform:translate(-50%,12px) scale(1)}85%{opacity:1}100%{transform:translate(-50%,-18px);opacity:0}}
 </style>
 <section id="huehner" hidden>
  <h2>Hühner <span class="mut" id="hN"></span></h2>
- <p class="mut sm" style="margin-top:-6px">Tippe auf ein Huhn: Gesundheits-Tagebuch, Mauser oder Legepause, Foto und Daten.</p>
+ <p class="mut sm" style="margin-top:-6px">Tippe auf ein Huhn: Tagebuch, Mauser oder Legepause, Foto und Daten.</p>
  <div class="list" id="hList"></div>
  <button class="pri" data-edh="" style="margin-top:12px;width:100%">+ Huhn hinzufügen</button>
+ <h2>Tagebuch</h2>
+ <p class="mut sm" style="margin-top:-6px">Für alles, was auffällt: Mauser, Fressen, Kot, Behandlungen. Für ein Huhn oder für alle.</p>
+ <form class="card grid" id="fDiary">
+  <div class="row" style="flex-wrap:nowrap"><select id="dyHen" aria-label="Huhn"></select><select id="dyArt" aria-label="Art"></select></div>
+  <input type="date" id="dyD" aria-label="Datum">
+  <input id="dyT" required maxlength="300" placeholder="Was ist dir aufgefallen?" aria-label="Eintrag">
+  <div class="row"><button type="button" data-dyfoto>Foto dazu</button><span id="dyPrev"></span><button class="pri" style="flex:1">Eintragen</button></div>
+  <input type="file" accept="image/*" id="dyFile" hidden>
+ </form>
+ <div class="row" style="justify-content:space-between;margin-top:16px"><h3>Einträge</h3><select id="dyF" aria-label="Filter" style="width:auto"></select></div>
+ <div class="card" id="dyList" style="margin-top:8px;padding-top:4px;padding-bottom:4px"></div>
+ <div hidden>
  <h2>Brut</h2>
  <p class="mut sm" style="margin-top:-6px">Hühnerküken schlüpfen nach etwa 21 Tagen.</p>
  <div class="list" id="bList"></div>
@@ -209,6 +246,7 @@ header label{display:flex;gap:8px;align-items:center;font-weight:500;margin-bott
   <input id="bNotiz" placeholder="Glucke oder Brutmaschine, Notiz" maxlength="120">
   <button class="pri">Brut eintragen</button>
  </form>
+ </div>
 </section>
 
 <section id="futter" hidden>
@@ -316,7 +354,7 @@ const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const now=()=>{const d=new Date();return p2(d.getHours())+':'+p2(d.getMinutes())};
 
-const COLS=['hof','huehner','eier','erledigt','tausch','ausgaben','brut','gesundheit'];
+const COLS=['hof','huehner','eier','erledigt','tausch','ausgaben','brut','gesundheit','gelegt','zeitraum'];
 const S={},ready={};COLS.forEach(c=>{S[c]={};ready[c]=false});
 let db=null,dl=null,local=false;
 const T0=today();
@@ -350,8 +388,12 @@ const saveCfg=c=>put('hof','config',c);
 
 /* Dienstplan-Logik */
 function due(t,d){const n=diff(t.start,d);return n>=0&&n%Math.max(1,t.every|0)===0}
+function zr(t,d){const P=cfg().people;let best=null;
+ for(const z of Object.values(S.zeitraum))if(z.von<=d&&d<=z.bis&&(z.task==='*'||z.task===t.id)&&P.includes(z.who)&&(!best||String(z.at)>String(best.at)))best=z;
+ return best}
 function who(t,d){
  const sw=S.tausch[d+'_'+t.id];if(sw&&sw.who)return sw.who;
+ const z=zr(t,d);if(z)return z.who;
  const P=cfg().people;if(!P.length)return '';
  const occ=Math.floor(diff(t.start,d)/Math.max(1,t.every|0));
  const i=Math.floor(occ/Math.max(1,t.rot|0));
@@ -399,6 +441,7 @@ function rToday(){
    :'<p class="mut" style="margin:0">Heute steht nichts an.</p>';
  }
  if(pending===null)$('#eN').textContent=eggs(T);
+ $('#layToday').innerHTML=hens()?'<div class="mut sm" style="margin-top:14px">Tippe auf das Huhn, das gelegt hat. Das Ei wird mitgezählt. Eier ohne bekanntes Huhn zählst du mit + und −.</div>'+layBtns(T,true):'';
  const h=hens();$('#sH').textContent=h;$('#sM').textContent=monthEggs(0);
  let w=0;for(let i=0;i<7;i++)w+=eggs(add(T,-i));
  const lay=h-pausing().length;$('#sQ').textContent=lay>0?Math.round(w/(lay*7)*100)+' %':'–';
@@ -408,8 +451,12 @@ function rToday(){
 }
 function rPlan(){
  const T=today(),c=cfg(),m=me(),only=$('#onlyMe').checked;let h='';
- if(!c.people.length){$('#wkBox').hidden=true;$('#days').innerHTML='<p class="mut">Noch keine Leute eingetragen. Das geht unter <a href="#mehr">Mehr</a>.</p>';return}
- $('#wkBox').hidden=false;
+ if(!c.people.length){$('#wkBox').hidden=true;$('#zrBox').hidden=true;$('#days').innerHTML='<p class="mut">Noch keine Leute eingetragen. Das geht unter <a href="#mehr">Mehr</a>.</p>';return}
+ $('#wkBox').hidden=false;$('#zrBox').hidden=false;
+ const Z=Object.entries(S.zeitraum).filter(([,z])=>z.bis>=T).sort((a,b)=>String(a[1].von).localeCompare(String(b[1].von)));
+ $('#zrList').innerHTML=Z.length?Z.map(([k,z])=>{const t=c.tasks.find(x=>x.id===z.task);
+  return '<div class="prow'+(z.who===m?' mine':'')+'"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><b>'+esc(z.task==='*'?'Alle Aufgaben':t?t.name:'gelöschte Aufgabe')+'</b><small>'+esc(fmt(z.von))+' bis '+esc(fmt(z.bis))+(z.von<=T?' · läuft gerade':'')+'</small></div><div class="row" style="gap:2px;flex-wrap:nowrap">'+whoPill(z.who,m)+'<button class="x" data-delzr="'+esc(k)+'" aria-label="Zeitraum löschen">✕</button></div></div>'}).join('')
+  :'<p class="mut sm" style="margin:0 10px">Keine Zeiträume eingetragen.</p>';
  /* Wer ist gerade dran: pro Aufgabe die laufende Person und bis wann */
  $('#wk').innerHTML=c.tasks.map(t=>{
   let d=T;for(let k=0;k<400&&!due(t,d);k++)d=add(d,1);if(!due(t,d))return '';
@@ -424,8 +471,8 @@ function rPlan(){
   if(only)ch=ch.filter(x=>x.w===m);
   if(!ch.length)continue;
   h+='<div class="pday'+(i===0?' now':'')+'"><h3>'+(i===0?'Heute':i===1?'Morgen':fmt(d))+'</h3>'+
-   ch.map(x=>{const k=d+'_'+x.t.id,sw=S.tausch[k],dn=S.erledigt[k];
-    return '<button class="prow'+(x.w===m?' mine':'')+'" data-swap="'+esc(d+'|'+x.t.id)+'"><span class="ic">'+taskIc(x.t.name)+'</span><div><b>'+esc(x.t.name)+'</b>'+(sw||dn?'<small>'+(dn?'✓ erledigt':'')+(sw&&dn?' · ':'')+(sw?'getauscht':'')+'</small>':'')+'</div>'+whoPill(x.w,m)+'</button>'}).join('')+'</div>';
+   ch.map(x=>{const k=d+'_'+x.t.id,sw=S.tausch[k],dn=S.erledigt[k],z=!sw&&zr(x.t,d);
+    return '<button class="prow'+(x.w===m?' mine':'')+'" data-swap="'+esc(d+'|'+x.t.id)+'"><span class="ic">'+taskIc(x.t.name)+'</span><div><b>'+esc(x.t.name)+'</b>'+(sw||dn||z?'<small>'+[dn?'✓ erledigt':'',sw?'getauscht':'',z?'Zeitraum':''].filter(Boolean).join(' · ')+'</small>':'')+'</div>'+whoPill(x.w,m)+'</button>'}).join('')+'</div>';
  }
  $('#days').innerHTML=h||'<p class="mut">'+(only?(m?'Keine Dienste für dich in den nächsten 2 Wochen.':'Wähle oben, wer du bist.'):'Keine Dienste geplant.')+'</p>';
 }
@@ -433,11 +480,14 @@ function rEier(){
  const T=today();let mx=1;const ds14=[];for(let i=13;i>=0;i--){const d=add(T,-i);ds14.push(d);mx=Math.max(mx,eggs(d))}
  $('#bars').innerHTML=ds14.map(d=>'<div class="bar"><span class="mut" style="height:auto;background:none">'+fmt(d)+'</span><span style="width:'+(eggs(d)/mx*100)+'%"></span><b>'+eggs(d)+'</b></div>').join('');
  $('#ePause').innerHTML=pauseNote();
+ if(!$('#layD').value)$('#layD').value=T;
+ $('#layEier').innerHTML=hens()?layBtns($('#layD').value):'<p class="mut sm">Noch keine Hühner eingetragen.</p>';
+ $('#layStats').innerHTML=layStats();
  const m=monthEggs(0);$('#eM').textContent=m;$('#eL').textContent=monthEggs(-1);
  let s30=0;for(let i=0;i<30;i++)s30+=eggs(add(T,-i));$('#eA').textContent=(s30/30).toLocaleString('de-DE',{maximumFractionDigits:1});
  if(!$('#egD').value)$('#egD').value=T;
 }
-function rHuehner(){
+function rHuehner(){rDiary();
  const T=today(),H=Object.entries(S.huehner).sort((a,b)=>String(a[1].name).localeCompare(String(b[1].name)));
  $('#hN').textContent='('+H.length+')';
  $('#hList').innerHTML=H.length?H.map(([id,h])=>'<button class="card hitem" data-hen="'+esc(id)+'" aria-label="'+esc(h.name)+' öffnen">'+henAv(h)+'<div><b>'+esc(h.name)+'</b>'+(h.rasse?' <span class="mut">· '+esc(h.rasse)+'</span>':'')+
@@ -510,6 +560,10 @@ document.addEventListener('click',async e=>{
  else if(d.nfdel!==undefined)b.closest('.nfe').remove();
  else if(d.nfadd!==undefined){const w=document.createElement('div');w.className='nfe';w.innerHTML='<input data-k="name" placeholder="Name" aria-label="Name"><input data-k="tel" type="tel" placeholder="Telefon" aria-label="Telefon"><textarea data-k="info" placeholder="Hinweise, Adresse" aria-label="Hinweise" style="min-height:70px"></textarea><button type="button" class="x" data-nfdel>Kontakt entfernen</button>';$('#nfA').append(w);w.querySelector('input').focus()}
  else if(d.st!==undefined)await setStatus(d.st);
+ else if(d.zr!==undefined)openZr();
+ else if(d.delzr){if(confirm('Diesen Zeitraum löschen? Dann gilt wieder der normale Plan.'))await del('zeitraum',d.delzr)}
+ else if(d.lay){const [dt,id]=d.lay.split('|');await toggleLay(dt,id,b)}
+ else if(d.dyfoto!==undefined)$('#dyFile').click();
  else if(d.lgfoto!==undefined)$('#lgFile').click();
  else if(d.dellog){if(confirm('Diesen Eintrag löschen?')){const id=hd&&hd.id;await del('gesundheit',d.dellog);if(id)openHenDetail(id)}}
  else if(d.edh!==undefined)openHen(d.edh);
@@ -613,6 +667,56 @@ function openHen(id){
 }
 function henPrev(){if(!ed)return;$('#edAv').innerHTML=henAv({foto:ed.foto,farbe:ed.farbe},true);$('#edNoFoto').hidden=!ed.foto;
  document.querySelectorAll('#edSw .sw').forEach(b=>b.classList.toggle('on',!ed.foto&&b.dataset.farbe===ed.farbe))}
+/* Zeitraum zuweisen */
+function openZr(){const c=cfg(),T=today(),ov=$('#ov'),m=me(),opt=(v,t,s)=>'<option value="'+esc(v)+'"'+(s?' selected':'')+'>'+esc(t)+'</option>';
+ ov.innerHTML='<form class="card grid" id="fZr" role="dialog" aria-modal="true" aria-label="Zeitraum eintragen"><h3 style="font-size:22px">Zeitraum eintragen</h3>'+
+  '<label class="mut sm">Wer?<select id="zrW">'+c.people.map(p=>opt(p,p,p===m)).join('')+'</select></label>'+
+  '<label class="mut sm">Welche Aufgabe?<select id="zrT">'+opt('*','Alle Aufgaben')+c.tasks.map(t=>opt(t.id,t.name)).join('')+'</select></label>'+
+  '<div class="row" style="flex-wrap:nowrap"><label class="mut sm" style="flex:1">Von<input type="date" id="zrV" value="'+T+'" required></label><label class="mut sm" style="flex:1">Bis<input type="date" id="zrB" value="'+add(T,6)+'" required></label></div>'+
+  '<p class="mut sm" style="margin:0">Einzelne getauschte Tage gehen trotzdem vor.</p>'+
+  '<button class="pri">Eintragen</button><button type="button" data-close>Abbrechen</button></form>';
+ ov.hidden=false;
+ $('#fZr').addEventListener('submit',async e=>{e.preventDefault();const v=$('#zrV').value,b=$('#zrB').value;
+  if(!v||!b||b<v){flash('„Bis“ muss am oder nach „Von“ liegen.');return}
+  if(await put('zeitraum',uid(),{who:$('#zrW').value,task:$('#zrT').value,von:v,bis:b,at:new Date().toISOString(),by:me()})){closeOv();flash('Zeitraum eingetragen.')}})}
+
+/* Wer hat gelegt */
+const layIds=d=>(S.gelegt[d]&&Array.isArray(S.gelegt[d].h))?S.gelegt[d].h:[];
+const henList=()=>Object.entries(S.huehner).sort((a,b)=>String(a[1].name).localeCompare(String(b[1].name)));
+function layBtns(d,big){const on=layIds(d);
+ return '<div class="layg'+(big?' big':'')+'">'+henList().map(([id,h])=>'<button type="button" class="lay'+(on.includes(id)?' on':'')+'" data-lay="'+esc(d+'|'+id)+'" aria-pressed="'+on.includes(id)+'">'+henAv(h)+'<span>'+(on.includes(id)?'✓ ':'')+esc(h.name)+'</span></button>').join('')+'</div>'}
+async function toggleLay(d,id,btn){const a=layIds(d).slice(),i=a.indexOf(id),adding=i<0;if(adding)a.push(id);else a.splice(i,1);
+ if(adding&&btn)popEgg(btn);
+ if(!(await put('gelegt',d,{h:a,by:me()})))return;
+ if(d===today())bump(adding?1:-1);else await put('eier',d,{n:Math.max(0,eggs(d)+(adding?1:-1)),by:me()})}
+/* Huhn hüpft, Ei kullert raus */
+function popEgg(btn){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const av=btn.querySelector('.hen-av');if(!av)return;const r=av.getBoundingClientRect();
+ const c=av.cloneNode(true);c.classList.add('hop');Object.assign(c.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+ const e=document.createElement('div');e.className='eggpop';Object.assign(e.style,{left:(r.left+r.width/2)+'px',top:(r.bottom-16)+'px'});
+ e.innerHTML='<svg viewBox="0 0 28 36" width="28" height="36" aria-hidden="true"><ellipse cx="14" cy="20" rx="12" ry="15" fill="#fbf6ec" stroke="#d6c6a4" stroke-width="1.5"/></svg><b>+1</b>';
+ document.body.append(c,e);setTimeout(()=>c.remove(),650);setTimeout(()=>e.remove(),1250)}
+function lastLay(id){const T=today();for(let i=0;i<120;i++){const d=add(T,-i);if(layIds(d).includes(id))return d}return ''}
+function layStats(){const T=today(),H=henList();if(!H.length)return '<p class="mut sm" style="margin:0">Noch keine Hühner eingetragen.</p>';
+ const any=Object.keys(S.gelegt).length>0;
+ return H.map(([id,h])=>{let n=0;const dots=[];for(let i=13;i>=0;i--){const y=layIds(add(T,-i)).includes(id);if(y)n++;dots.push('<i'+(y?' class="y"':'')+'></i>')}
+  const l=lastLay(id),gap=l?diff(l,T):null;
+  const note=h.status?esc(stLabel(h.status)):(any&&gap!==null&&gap>=4)?'seit '+gap+' Tagen nicht':'';
+  return '<div class="lrow">'+henAv(h)+'<div><b>'+esc(h.name)+'</b>'+(note?' <span class="mut sm">· '+note+'</span>':'')+'<div class="dots" aria-label="'+n+' von 14 Tagen gelegt">'+dots.join('')+'</div></div><b>'+n+'×</b></div>'}).join('')}
+
+/* Tagebuch für alle Hühner */
+let dyFoto='';
+function rDiary(){const H=henList(),opt=(v,t,s)=>'<option value="'+esc(v)+'"'+(s?' selected':'')+'>'+esc(t)+'</option>';
+ if(!busy($('#fDiary'))){const cur=$('#dyHen').value;$('#dyHen').innerHTML=opt('','Alle Hühner')+H.map(([id,h])=>opt(id,h.name,id===cur)).join('');
+  if(!$('#dyArt').options.length)$('#dyArt').innerHTML=ARTEN.filter(a=>a[0]!=='status').map(a=>opt(a[0],a[1])).join('');
+  if(!$('#dyD').value)$('#dyD').value=today()}
+ const f=$('#dyF').value;$('#dyF').innerHTML=opt('*','Alle Einträge',f==='*')+opt('','Nur „Alle Hühner“',f==='')+H.map(([id,h])=>opt(id,h.name,id===f)).join('')+ARTEN.map(a=>opt('art:'+a[0],a[1],f==='art:'+a[0])).join('');
+ const fv=$('#dyF').value||'*';
+ const L=Object.entries(S.gesundheit).filter(([,g])=>fv==='*'||(fv.startsWith('art:')?g.art===fv.slice(4):(g.huhn||'')===fv)).sort((a,b)=>String(b[1].date).localeCompare(String(a[1].date))).slice(0,40);
+ $('#dyList').innerHTML=L.length?L.map(([k,g])=>{const hn=g.huhn?(S.huehner[g.huhn]?S.huehner[g.huhn].name:'entferntes Huhn'):'Alle Hühner';
+  return '<div class="logi" style="border-top:0;border-bottom:1.5px solid var(--line)"><div><div class="mut sm">'+esc(fmt(g.date))+pd(g.date).getFullYear()+' · <b style="color:var(--ink)">'+esc(hn)+'</b> · '+esc((ARTEN.find(a=>a[0]===g.art)||['','Eintrag'])[1])+(g.by?' · '+esc(g.by):'')+'</div><div>'+esc(g.text)+'</div></div><button class="x" data-dellog="'+esc(k)+'" aria-label="Eintrag löschen">✕</button>'+(okFoto(g.foto)?'<img src="'+g.foto+'" alt="">':'')+'</div>'}).join('')
+  :'<p class="mut sm" style="margin:10px 0">Noch keine Einträge.</p>'}
+
 /* Notfall-Karte */
 const NF_DEF={
  aerzte:[
@@ -653,7 +757,7 @@ function openNotfallEdit(){
 
 /* Huhn-Detail: Status und Gesundheits-Tagebuch */
 const STATUS=[['','Legt normal'],['mauser','Mauser'],['legepause','Legepause'],['brueten','Brütet'],['krank','Krank']];
-const ARTEN=[['beob','Beobachtung'],['behand','Behandlung'],['tierarzt','Tierarzt'],['status','Status']];
+const ARTEN=[['beob','Beobachtung'],['fressen','Fressverhalten'],['mauser','Mauser / Federn'],['kot','Kot'],['legen','Legen'],['behand','Behandlung'],['tierarzt','Tierarzt'],['status','Status']];
 const stLabel=s=>(STATUS.find(x=>x[0]===s)||['',''])[1];
 const pausing=()=>Object.values(S.huehner).filter(h=>h.status);
 function pauseNote(){const P=pausing();if(!P.length)return '';
@@ -667,7 +771,7 @@ function openHenDetail(id){
   '<div class="row" style="gap:14px;align-items:center;flex-wrap:nowrap">'+henAv(h,true)+'<div><h3 style="font-size:24px">'+esc(h.name)+'</h3><div class="mut sm">'+[h.rasse?esc(h.rasse):'',h.geb?'geschlüpft '+esc(fmt(h.geb))+pd(h.geb).getFullYear():''].filter(Boolean).join(' · ')+'</div></div></div>'+
   '<div><div class="mut sm">Wie geht es ihr gerade?</div><div class="chips">'+STATUS.map(s=>'<button type="button" class="chip'+((h.status||'')===s[0]?' on':'')+'" data-st="'+s[0]+'">'+s[1]+'</button>').join('')+'</div>'+
   (h.status?'<div class="mut sm" style="margin-top:6px">'+esc(stLabel(h.status))+' seit '+esc(fmt(h.statusSeit||T))+' ('+Math.max(0,diff(h.statusSeit||T,T))+' Tage)</div>':'')+'</div>'+
-  '<h3 style="margin-top:6px">Gesundheits-Tagebuch</h3>'+
+  (()=>{let n=0;for(let i=0;i<14;i++)if(layIds(add(T,-i)).includes(id))n++;const l=lastLay(id);return '<div class="mut sm">Gelegt in den letzten 14 Tagen: <b style="color:var(--ink)">'+n+'×</b>'+(l?' · zuletzt '+esc(fmt(l)):'')+'</div>'})()+'<h3 style="margin-top:6px">Tagebuch</h3>'+
   '<form id="fLog" class="grid" style="gap:8px"><div class="row" style="flex-wrap:nowrap"><select id="lgArt" aria-label="Art">'+ARTEN.filter(a=>a[0]!=='status').map(a=>'<option value="'+a[0]+'">'+a[1]+'</option>').join('')+'</select><input type="date" id="lgD" value="'+T+'" aria-label="Datum"></div>'+
   '<input id="lgT" required maxlength="300" placeholder="Was war? z. B. Milben behandelt" aria-label="Eintrag">'+
   '<div class="row"><button type="button" data-lgfoto>Foto dazu</button><span id="lgPrev"></span><button class="pri" style="flex:1">Eintragen</button></div><input type="file" accept="image/*" id="lgFile" hidden></form>'+
@@ -709,6 +813,12 @@ $('#cG').addEventListener('change',e=>{const c=cfg();c.g=Math.max(0,Math.round(n
 $('#cTime').addEventListener('change',e=>{const c=cfg();c.time=e.target.value||'07:00';saveCfg(c)});
 $('#me').addEventListener('change',e=>{meName=e.target.value;try{localStorage.setItem('stallplan-me',meName)}catch(x){}render()});
 $('#onlyMe').addEventListener('change',rPlan);
+$('#layD').addEventListener('change',rEier);
+$('#dyF').addEventListener('change',rDiary);
+$('#dyFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{dyFoto=await shrink(f);$('#dyPrev').innerHTML='<img src="'+dyFoto+'" alt="" style="width:44px;height:44px;border-radius:10px;object-fit:cover;display:block">'}catch(x){flash('Das Foto konnte nicht geladen werden.')}});
+$('#fDiary').addEventListener('submit',async e=>{e.preventDefault();const t=$('#dyT').value.trim();if(!t)return;
+ if(await put('gesundheit',uid(),{huhn:$('#dyHen').value,date:$('#dyD').value||today(),art:$('#dyArt').value,text:t,foto:dyFoto,by:me()})){$('#dyT').value='';dyFoto='';$('#dyPrev').innerHTML='';flash('Eingetragen.');rDiary()}});
 
 /* Kalenderdatei */
 const icsTxt=s=>String(s).replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');
