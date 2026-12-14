@@ -22,6 +22,7 @@ h2{font-size:26px;margin:32px 0 14px}h3{font-size:19px;font-weight:500}b,strong{
 button,input,select{font:inherit;font-size:16px;color:inherit}
 button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:0 16px;background:var(--yolk2);font-weight:500}
 button.pri{background:var(--ink);color:var(--bg)}
+textarea{font:inherit;font-size:16px;color:inherit;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);width:100%;min-height:96px;resize:vertical}
 input,select{min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);width:100%}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:18px}
@@ -40,6 +41,8 @@ header{background:var(--yolk);color:var(--ink);padding:18px 16px 0;overflow:hidd
 .hd{max-width:760px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
 header h1{font-size:44px}
 header .sub{font-weight:500;margin:6px 0 12px}
+.nfb{background:var(--card);border:1.5px solid var(--ink);color:var(--ink);display:inline-flex;gap:8px;align-items:center}
+.nfb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
 header select{background:var(--card);border-color:var(--ink);color:var(--ink);max-width:220px}
 header label{display:flex;gap:8px;align-items:center;font-weight:500;margin-bottom:18px;flex-wrap:wrap}
 .hen{width:150px;height:140px;display:block}
@@ -52,9 +55,12 @@ header label{display:flex;gap:8px;align-items:center;font-weight:500;margin-bott
   <div>
    <h1>Stallplan</h1>
    <div class="sub" id="today">&nbsp;</div>
-   <label for="me">Ich bin
-    <select id="me"><option value="">– wählen –</option></select>
-   </label>
+   <div class="row" style="gap:10px;margin-bottom:18px">
+    <label for="me" style="margin:0">Ich bin
+     <select id="me"><option value="">– wählen –</option></select>
+    </label>
+    <button type="button" class="nfb" data-notfall><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>Notfall</button>
+   </div>
   </div>
   <svg class="hen" viewBox="0 0 160 150" aria-hidden="true">
    <ellipse cx="80" cy="144" rx="66" ry="6" fill="#b4c49b"/>
@@ -78,7 +84,7 @@ header label{display:flex;gap:8px;align-items:center;font-weight:500;margin-bott
 
 <style>
 .tasks{display:grid;gap:10px;margin-top:12px}
-.task{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--bg);border:1.5px solid var(--line)}
+.task{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--bg);border:1.5px solid var(--line)}
 .task.mine{background:var(--yolk2)}.task.fin{background:transparent}.task.fin b{color:var(--mut)}
 .task b{display:block;font-size:17px}
 .task button.done{background:transparent;color:var(--ok);border:2px solid var(--ok)}
@@ -119,14 +125,29 @@ header label{display:flex;gap:8px;align-items:center;font-weight:500;margin-bott
 .chip{background:var(--card);border:1.5px solid var(--line);font-weight:500;text-align:start;line-height:1.2;padding:6px 12px}
 .chip.mine{border-color:var(--ink);background:var(--yolk2)}
 .chip i{font-style:normal;color:var(--mut);font-size:13px;display:block}
+.ic{width:36px;height:36px;border-radius:12px;background:var(--yolk2);display:grid;place-items:center;flex:none}
+.ic svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.who{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mut);white-space:nowrap}
+.who i{width:10px;height:10px;border-radius:50%;flex:none}
+.who.me{color:var(--ink);font-weight:500}
+.prow{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:start;background:transparent;border-radius:14px;padding:8px 10px;min-height:56px;font-weight:400;line-height:1.3}
+.prow:hover{background:var(--yolk2)}
+.prow.mine{background:var(--yolk2)}
+.prow b{display:block;font-size:17px}
+.prow small{display:block;color:var(--mut);font-size:13px}
+.pday{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:10px 8px;margin-top:12px}
+.pday h3{padding:4px 10px 6px;font-size:17px;color:var(--mut)}
+.pday.now h3{color:var(--ink)}
+.wk{display:grid;gap:4px}
 #ov{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:16px;z-index:9}
 #ov[hidden]{display:none}#login[hidden]{display:none!important}
 #ov .card{width:min(420px,100%)}
 </style>
 <section id="plan" hidden>
  <h2>Dienstplan</h2>
- <div class="row"><label class="row" style="gap:8px"><input type="checkbox" id="onlyMe" style="width:24px;min-height:24px"> Nur meine Dienste</label></div>
- <p class="mut sm">Tippe auf einen Dienst, um zu tauschen.</p>
+ <div class="pday now" id="wkBox"><h3>Wer ist gerade dran?</h3><div class="wk" id="wk"></div></div>
+ <div class="row" style="margin-top:18px;justify-content:space-between"><h3>Nächste 14 Tage</h3><label class="row sm" style="gap:8px"><input type="checkbox" id="onlyMe" style="width:22px;min-height:22px"> Nur meine</label></div>
+ <p class="mut sm" style="margin:4px 0 0">Tippe auf einen Dienst, um zu tauschen.</p>
  <div id="days"></div>
 </section>
 
@@ -138,11 +159,11 @@ header label{display:flex;gap:8px;align-items:center;font-weight:500;margin-bott
 </style>
 <section id="eier" hidden>
  <h2>Eier</h2>
- <div class="stats" style="margin-top:0">
+ <div id="ePause"></div>
+ <div class="stats" style="margin-top:0;grid-template-columns:repeat(3,minmax(0,1fr))">
   <div class="card stat"><div class="mut sm">Diesen Monat</div><div class="big" id="eM">–</div></div>
   <div class="card stat"><div class="mut sm">Letzter Monat</div><div class="big" id="eL">–</div></div>
   <div class="card stat"><div class="mut sm">Ø pro Tag (30 T.)</div><div class="big" id="eA">–</div></div>
-  <div class="card stat"><div class="mut sm">Kosten pro Ei</div><div class="big" id="eK">–</div></div>
  </div>
  <div class="card" style="margin-top:12px"><h3>Letzte 14 Tage</h3><div class="bars" id="bars"></div></div>
  <form class="card grid" id="fEgg" style="margin-top:12px">
@@ -163,11 +184,19 @@ header label{display:flex;gap:8px;align-items:center;font-weight:500;margin-bott
 .hitem .ed{color:var(--mut);font-size:14px;font-weight:500}
 .sw{width:44px;height:44px;border-radius:50%;padding:0;border:3px solid var(--line)}
 .sw.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--card) inset}
-#ov form{max-height:calc(100vh - 32px);overflow:auto}
+#ov .card{max-height:calc(100dvh - 32px);overflow:auto}
+.stp{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:light-dark(#fbf0d6,#3a3018);color:var(--ink);margin-top:4px}
+.logi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:10px 0;border-top:1.5px solid var(--line)}
+.logi img{width:120px;height:120px;border-radius:12px;object-fit:cover;grid-column:1}
+.chip.on{border-color:var(--ink);background:var(--yolk2)}
+.nf{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:12px 0;border-top:1.5px solid var(--line)}
+.nf a.btn{justify-content:center;font-size:17px}
+#ov ol{margin:0;padding-left:22px}#ov ol li{margin:4px 0}
+.nfe{display:grid;gap:8px;padding:12px;border:1.5px solid var(--line);border-radius:14px}
 </style>
 <section id="huehner" hidden>
  <h2>Hühner <span class="mut" id="hN"></span></h2>
- <p class="mut sm" style="margin-top:-6px">Tippe auf ein Huhn, um es zu bearbeiten oder ein Foto hinzuzufügen.</p>
+ <p class="mut sm" style="margin-top:-6px">Tippe auf ein Huhn: Gesundheits-Tagebuch, Mauser oder Legepause, Foto und Daten.</p>
  <div class="list" id="hList"></div>
  <button class="pri" data-edh="" style="margin-top:12px;width:100%">+ Huhn hinzufügen</button>
  <h2>Brut</h2>
@@ -212,8 +241,12 @@ header label{display:flex;gap:8px;align-items:center;font-weight:500;margin-bott
   <button id="logout" style="margin-top:12px">Abmelden</button>
  </div>
  <h2>Aufgaben</h2>
- <div class="list" id="tList"></div>
- <button id="tAdd" style="margin-top:10px">+ Aufgabe</button>
+ <p class="mut sm" style="margin-top:-6px">Tippe auf eine Aufgabe, um sie zu ändern.</p>
+ <div class="pday" style="margin-top:0"><div class="wk" id="tList"></div></div>
+ <button class="pri" data-edt="" style="margin-top:12px;width:100%">+ Aufgabe hinzufügen</button>
+ <h3 style="margin-top:24px">Pflege-Vorlagen</h3>
+ <p class="mut sm" style="margin:4px 0 0">Ein Tipp übernimmt sie als Aufgabe. Dann erscheinen sie automatisch im Dienstplan. Die Abstände sind übliche Richtwerte, frag im Zweifel euren Tierarzt.</p>
+ <div class="pday"><div class="wk" id="tPre"></div></div>
  <h2>Einstellungen</h2>
  <div class="card grid">
   <label>Futter pro Huhn und Tag (Gramm)<input type="number" id="cG" min="0" inputmode="numeric"></label>
@@ -282,7 +315,7 @@ const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const now=()=>{const d=new Date();return p2(d.getHours())+':'+p2(d.getMinutes())};
 
-const COLS=['hof','huehner','eier','erledigt','tausch','ausgaben','brut'];
+const COLS=['hof','huehner','eier','erledigt','tausch','ausgaben','brut','gesundheit'];
 const S={},ready={};COLS.forEach(c=>{S[c]={};ready[c]=false});
 let db=null,dl=null,local=false;
 const T0=today();
@@ -328,6 +361,25 @@ function stock(){const v=S.hof.vorrat;if(!v)return null;const per=hens()*cfg().g
 function monthEggs(off){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+off);const pre=ds(d).slice(0,7);return Object.keys(S.eier).filter(k=>k.startsWith(pre)).reduce((a,k)=>a+eggs(k),0)}
 const busy=el=>el.contains(document.activeElement)&&document.activeElement.matches('input,select');
 
+/* Symbole, Personenfarben, Texte in Alltagssprache */
+const IC={
+ futter:'<path d="M4 11h16l-2 8H6z"/><path d="M8 11c0-3 2-5 4-5s4 2 4 5"/>',
+ wasser:'<path d="M12 3c3 4 6 7 6 11a6 6 0 01-12 0c0-4 3-7 6-11z"/>',
+ eier:'<path d="M12 3c4 0 7 7 7 11a7 7 0 01-14 0c0-4 3-11 7-11z"/>',
+ mist:'<path d="M14 3l-4 9M7 12h8l2 9H5z"/>',
+ pflege:'<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z"/>',
+ sand:'<path d="M3 19h18M6 19c1-4 3-6 6-6s5 2 6 6"/><path d="M9 8l1 1M14 6l1 1M12 10l1 1"/>',
+ std:'<circle cx="12" cy="12" r="8"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'};
+function taskIc(n){n=String(n).toLowerCase();
+ const k=/futter|fütter/.test(n)?'futter':/wasser|tränke/.test(n)?'wasser':/eier|ei /.test(n)?'eier':/mist|reinig|putz|einstreu/.test(n)?'mist':/sand/.test(n)?'sand':/wurm|milb|kontroll|gesund|tierarzt|kot|wieg/.test(n)?'pflege':'std';
+ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>'}
+const PCOL=['#4f8a6b','#c9870f','#7a6fb0','#c0643a','#3c6390','#9a6a4a','#b0507a','#5f7f2a'];
+const pcol=p=>PCOL[Math.max(0,cfg().people.indexOf(p))%PCOL.length];
+const whoPill=(w,m)=>w?'<span class="who'+(w===m?' me':'')+'"><i style="background:'+pcol(w)+'"></i>'+(w===m?'Du':esc(w))+'</span>':'';
+const oftTxt=e=>({1:'Jeden Tag',2:'Alle 2 Tage',3:'Alle 3 Tage',7:'Jede Woche',14:'Alle 2 Wochen',30:'Jeden Monat',60:'Alle 2 Monate',90:'Alle 3 Monate',180:'Alle 6 Monate'})[e]||'Alle '+e+' Tage';
+function werTxt(e,r){e=Math.max(1,e|0);r=Math.max(1,r|0);if(r===1)return 'Wechselt jedes Mal';
+ const d=e*r;return d===7?'Wechsel jede Woche':d===14?'Wechsel alle 2 Wochen':d%7===0?'Wechsel alle '+d/7+' Wochen':'Dieselbe Person '+r+'× hintereinander'}
+
 /* Ansichten */
 function rHead(){
  const d=new Date();$('#today').textContent=WD[d.getDay()]+', '+d.getDate()+'. '+MO[d.getMonth()]+' '+d.getFullYear();
@@ -341,44 +393,54 @@ function rToday(){
   const list=c.tasks.filter(t=>due(t,T));
   box.innerHTML=list.length?list.map(t=>{
    const w=who(t,T),k=T+'_'+t.id,dn=S.erledigt[k];
-   return '<div class="task'+(w&&w===m?' mine':'')+(dn?' fin':'')+'"><div><b>'+esc(t.name)+'</b><span class="mut">'+(w===m?'Du bist dran':esc(w))+'</span></div>'+
+   return '<div class="task'+(w&&w===m?' mine':'')+(dn?' fin':'')+'"><span class="ic">'+taskIc(t.name)+'</span><div><b>'+esc(t.name)+'</b><span class="mut">'+(w===m?'Du bist dran':esc(w))+'</span></div>'+
    (dn?'<button class="done" data-undo="'+esc(k)+'">✓ '+esc(dn.by||'')+' '+esc(dn.at||'')+'</button>':'<button class="pri" data-done="'+esc(t.id)+'">Erledigt</button>')+'</div>'}).join('')
    :'<p class="mut" style="margin:0">Heute steht nichts an.</p>';
  }
  if(pending===null)$('#eN').textContent=eggs(T);
  const h=hens();$('#sH').textContent=h;$('#sM').textContent=monthEggs(0);
  let w=0;for(let i=0;i<7;i++)w+=eggs(add(T,-i));
- $('#sQ').textContent=h?Math.round(w/(h*7)*100)+' %':'–';
+ const lay=h-pausing().length;$('#sQ').textContent=lay>0?Math.round(w/(lay*7)*100)+' %':'–';
  const st=stock(),per=h*c.g/1000,days=per>0&&st!==null?Math.floor(st/per):null;
  $('#sF').textContent=days===null?'–':days+' Tage';
  $('#feedWarn').innerHTML=days!==null&&days<7?'<div class="warn">Futter wird knapp: noch etwa '+days+' Tage. <a href="#futter" style="color:inherit">Futterkauf erfassen</a></div>':'';
 }
 function rPlan(){
  const T=today(),c=cfg(),m=me(),only=$('#onlyMe').checked;let h='';
- if(!c.people.length){$('#days').innerHTML='<p class="mut">Noch keine Leute eingetragen.</p>';return}
- for(let i=0;i<21;i++){
+ if(!c.people.length){$('#wkBox').hidden=true;$('#days').innerHTML='<p class="mut">Noch keine Leute eingetragen. Das geht unter <a href="#mehr">Mehr</a>.</p>';return}
+ $('#wkBox').hidden=false;
+ /* Wer ist gerade dran: pro Aufgabe die laufende Person und bis wann */
+ $('#wk').innerHTML=c.tasks.map(t=>{
+  let d=T;for(let k=0;k<400&&!due(t,d);k++)d=add(d,1);if(!due(t,d))return '';
+  const w=who(t,d),ev=Math.max(1,t.every|0);let end=d;
+  while(true){const nx=add(end,ev);if(who(t,nx)!==w||diff(d,nx)>120)break;end=nx}
+  const nx=add(end,ev),nw=who(t,nx);
+  const when=d===T?(end===d?'heute':'bis '+fmt(end)):(diff(T,d)===1?'morgen':fmt(d));
+  return '<div class="prow'+(w===m?' mine':'')+'"><span class="ic">'+taskIc(t.name)+'</span><div><b>'+esc(t.name)+'</b><small>'+esc(oftTxt(t.every|0))+' · '+esc(when)+(nw&&nw!==w?', danach '+esc(nw===m?'du':nw):'')+'</small></div>'+whoPill(w,m)+'</div>'}).join('');
+ for(let i=0;i<14;i++){
   const d=add(T,i);
   let ch=c.tasks.filter(t=>due(t,d)).map(t=>({t,w:who(t,d)}));
   if(only)ch=ch.filter(x=>x.w===m);
   if(!ch.length)continue;
-  h+='<div class="day'+(i===0?' now':'')+'"><h3>'+(i===0?'Heute':i===1?'Morgen':fmt(d))+'</h3><div class="chips">'+
-   ch.map(x=>'<button class="chip'+(x.w===m?' mine':'')+'" data-swap="'+esc(d+'|'+x.t.id)+'"><i>'+esc(x.t.name)+(S.tausch[d+'_'+x.t.id]?' · getauscht':'')+(S.erledigt[d+'_'+x.t.id]?' · ✓':'')+'</i>'+esc(x.w)+'</button>').join('')+'</div></div>';
+  h+='<div class="pday'+(i===0?' now':'')+'"><h3>'+(i===0?'Heute':i===1?'Morgen':fmt(d))+'</h3>'+
+   ch.map(x=>{const k=d+'_'+x.t.id,sw=S.tausch[k],dn=S.erledigt[k];
+    return '<button class="prow'+(x.w===m?' mine':'')+'" data-swap="'+esc(d+'|'+x.t.id)+'"><span class="ic">'+taskIc(x.t.name)+'</span><div><b>'+esc(x.t.name)+'</b>'+(sw||dn?'<small>'+(dn?'✓ erledigt':'')+(sw&&dn?' · ':'')+(sw?'getauscht':'')+'</small>':'')+'</div>'+whoPill(x.w,m)+'</button>'}).join('')+'</div>';
  }
- $('#days').innerHTML=h||'<p class="mut">'+(only?(m?'Keine Dienste für dich in den nächsten 3 Wochen.':'Wähle oben, wer du bist.'):'Keine Dienste geplant.')+'</p>';
+ $('#days').innerHTML=h||'<p class="mut">'+(only?(m?'Keine Dienste für dich in den nächsten 2 Wochen.':'Wähle oben, wer du bist.'):'Keine Dienste geplant.')+'</p>';
 }
 function rEier(){
  const T=today();let mx=1;const ds14=[];for(let i=13;i>=0;i--){const d=add(T,-i);ds14.push(d);mx=Math.max(mx,eggs(d))}
  $('#bars').innerHTML=ds14.map(d=>'<div class="bar"><span class="mut" style="height:auto;background:none">'+fmt(d)+'</span><span style="width:'+(eggs(d)/mx*100)+'%"></span><b>'+eggs(d)+'</b></div>').join('');
+ $('#ePause').innerHTML=pauseNote();
  const m=monthEggs(0);$('#eM').textContent=m;$('#eL').textContent=monthEggs(-1);
  let s30=0;for(let i=0;i<30;i++)s30+=eggs(add(T,-i));$('#eA').textContent=(s30/30).toLocaleString('de-DE',{maximumFractionDigits:1});
- const cost=monthCost();$('#eK').textContent=m?eur(cost/m):'–';
  if(!$('#egD').value)$('#egD').value=T;
 }
 function rHuehner(){
  const T=today(),H=Object.entries(S.huehner).sort((a,b)=>String(a[1].name).localeCompare(String(b[1].name)));
  $('#hN').textContent='('+H.length+')';
- $('#hList').innerHTML=H.length?H.map(([id,h])=>'<button class="card hitem" data-edh="'+esc(id)+'" aria-label="'+esc(h.name)+' bearbeiten">'+henAv(h)+'<div><b>'+esc(h.name)+'</b>'+(h.rasse?' <span class="mut">· '+esc(h.rasse)+'</span>':'')+
-  (h.geb?'<div class="mut sm">geschlüpft '+esc(fmt(h.geb))+pd(h.geb).getFullYear()+'</div>':'')+(h.notiz?'<div class="sm">'+esc(h.notiz)+'</div>':'')+'</div><span class="ed">Bearbeiten</span></button>').join('')
+ $('#hList').innerHTML=H.length?H.map(([id,h])=>'<button class="card hitem" data-hen="'+esc(id)+'" aria-label="'+esc(h.name)+' öffnen">'+henAv(h)+'<div><b>'+esc(h.name)+'</b>'+(h.rasse?' <span class="mut">· '+esc(h.rasse)+'</span>':'')+
+  (h.geb?'<div class="mut sm">geschlüpft '+esc(fmt(h.geb))+pd(h.geb).getFullYear()+'</div>':'')+(h.notiz?'<div class="sm">'+esc(h.notiz)+'</div>':'')+(h.status?'<span class="stp">'+esc(stLabel(h.status))+' seit '+esc(fmt(h.statusSeit||today()))+'</span>':'')+'</div><span class="ed">Öffnen</span></button>').join('')
   :'<p class="mut">Noch keine Hühner eingetragen.</p>';
  const B=Object.entries(S.brut).sort((a,b)=>String(b[1].start).localeCompare(String(a[1].start)));
  $('#bList').innerHTML=B.length?B.map(([id,b])=>{const day=diff(b.start,T)+1,pc=Math.min(100,Math.max(0,day/21*100));
@@ -400,8 +462,9 @@ function rFutter(){
 function rMehr(){
  const c=cfg();
  if(!busy($('#pList')))$('#pList').innerHTML=c.people.length?c.people.map((p,i)=>'<div class="item"><b style="align-self:center">'+esc(p)+'</b><button class="x" data-delp="'+i+'" aria-label="'+esc(p)+' entfernen">✕</button></div>').join(''):'<p class="mut" style="margin:0">Noch niemand eingetragen.</p>';
- if(!busy($('#tList')))$('#tList').innerHTML=c.tasks.map((t,i)=>'<div class="card grid" data-ti="'+i+'"><div class="item"><input data-f="name" value="'+esc(t.name)+'" aria-label="Name der Aufgabe" maxlength="40"><button class="x" data-delt="'+i+'" aria-label="Aufgabe löschen">✕</button></div>'+
-  '<div class="row"><label class="sm" style="flex:1 1 120px">Alle … Tage<input type="number" min="1" data-f="every" value="'+(t.every|0)+'"></label><label class="sm" style="flex:1 1 120px">Gleiche Person … Mal<input type="number" min="1" data-f="rot" value="'+(t.rot|0)+'"></label><label class="sm" style="flex:1 1 140px">Ab<input type="date" data-f="start" value="'+esc(t.start)+'"></label></div></div>').join('');
+ $('#tList').innerHTML=c.tasks.length?c.tasks.map(t=>'<button class="prow" data-edt="'+esc(t.id)+'"><span class="ic">'+taskIc(t.name)+'</span><div><b>'+esc(t.name)+'</b><small>'+esc(oftTxt(t.every|0))+' · '+esc(werTxt(t.every,t.rot))+'</small></div><span class="who">Ändern</span></button>').join(''):'<p class="mut" style="margin:6px 10px">Noch keine Aufgaben.</p>';
+ const names=c.tasks.map(t=>t.name.toLowerCase()),pre=PFLEGE.filter(p=>!names.includes(p.name.toLowerCase()));
+ $('#tPre').innerHTML=pre.length?pre.map((p,i)=>'<button class="prow" data-pre="'+PFLEGE.indexOf(p)+'"><span class="ic">'+taskIc(p.name)+'</span><div><b>'+esc(p.name)+'</b><small>'+esc(oftTxt(p.every))+' · '+esc(p.info)+'</small></div><span class="who">+ Übernehmen</span></button>').join(''):'<p class="mut" style="margin:6px 10px">Alle Vorlagen sind schon übernommen.</p>';
  if(!busy($('#mehr .card.grid')||document.body)){$('#cG').value=c.g;$('#cTime').value=c.time}
 }
 function rAbo(){
@@ -435,11 +498,24 @@ document.addEventListener('click',async e=>{
  if(d.done){const T=today();const t=cfg().tasks.find(x=>x.id===d.done);await put('erledigt',T+'_'+d.done,{by:me()||who(t,T),at:now()})}
  else if(d.undo)await del('erledigt',d.undo);
  else if(d.swap)openSwap(...d.swap.split('|'));
+ else if(d.edt!==undefined)openTask(d.edt);
+ else if(d.oft){$('#tkEvery').value=d.oft;taskSum()}
+ else if(d.pre!==undefined){const p=PFLEGE[+d.pre],c=cfg();if(!p||c.tasks.some(t=>t.name.toLowerCase()===p.name.toLowerCase()))return;
+  c.tasks.push({id:uid(),name:p.name,every:p.every,rot:1,start:today()});if(await saveCfg(c))flash(p.name+' ist jetzt im Dienstplan.')}
+ else if(d.deltask!==undefined){const c=cfg(),i=c.tasks.findIndex(t=>t.id===te.id);if(i>=0&&confirm('„'+c.tasks[i].name+'“ wirklich löschen?')){c.tasks.splice(i,1);closeOv();await saveCfg(c)}}
+ else if(d.hen!==undefined)openHenDetail(d.hen);
+ else if(d.notfall!==undefined)openNotfall();
+ else if(d.nfedit!==undefined)openNotfallEdit();
+ else if(d.nfdel!==undefined)b.closest('.nfe').remove();
+ else if(d.nfadd!==undefined){const w=document.createElement('div');w.className='nfe';w.innerHTML='<input data-k="name" placeholder="Name" aria-label="Name"><input data-k="tel" type="tel" placeholder="Telefon" aria-label="Telefon"><textarea data-k="info" placeholder="Hinweise, Adresse" aria-label="Hinweise" style="min-height:70px"></textarea><button type="button" class="x" data-nfdel>Kontakt entfernen</button>';$('#nfA').append(w);w.querySelector('input').focus()}
+ else if(d.st!==undefined)await setStatus(d.st);
+ else if(d.lgfoto!==undefined)$('#lgFile').click();
+ else if(d.dellog){if(confirm('Diesen Eintrag löschen?')){const id=hd&&hd.id;await del('gesundheit',d.dellog);if(id)openHenDetail(id)}}
  else if(d.edh!==undefined)openHen(d.edh);
  else if(d.farbe){ed.farbe=d.farbe;ed.foto='';henPrev()}
  else if(d.pickfoto!==undefined)$('#edFile').click();
  else if(d.nofoto!==undefined){ed.foto='';henPrev()}
- else if(d.delhen!==undefined){const h=S.huehner[ed.id];if(h&&confirm((h.name||'Dieses Huhn')+' wirklich entfernen? Das geht nicht rückgängig.')){const id=ed.id;closeOv();await del('huehner',id)}}
+ else if(d.delhen!==undefined){const h=S.huehner[ed.id];if(h&&confirm((h.name||'Dieses Huhn')+' wirklich entfernen? Das geht nicht rückgängig.')){const id=ed.id;closeOv();await del('huehner',id);for(const [k,g] of Object.entries(S.gesundheit))if(g.huhn===id)await del('gesundheit',k)}}
  else if(d.delb)await del('brut',d.delb);
  else if(d.dele)await del('ausgaben',d.dele);
  else if(d.delp){const c=cfg();c.people.splice(+d.delp,1);await saveCfg(c)}
@@ -456,7 +532,41 @@ function openSwap(dt,tid){
   c.people.map(p=>'<button class="chip'+(p===who(t,dt)?' mine':'')+'" data-pick="'+esc(p)+'">'+esc(p)+'</button>').join('')+'</div>'+
   (S.tausch[dt+'_'+tid]?'<button data-pick="">Zurück zum normalen Plan</button>':'')+'<button data-close>Abbrechen</button></div>';
  ov.hidden=false;ov.querySelector('button').focus()}
-function closeOv(){$('#ov').hidden=true;$('#ov').innerHTML='';ed=null}
+function closeOv(){$('#ov').hidden=true;$('#ov').innerHTML='';ed=null;te=null;hd=null}
+
+/* Aufgaben: Vorlagen und Editor */
+const PFLEGE=[
+ {name:'Milbenkontrolle',every:14,info:'abends Sitzstangen und Nester prüfen'},
+ {name:'Kotprobe / Wurmkur',every:90,info:'Kotprobe zum Tierarzt, nur bei Befund entwurmen'},
+ {name:'Stall-Grundreinigung',every:90,info:'alles raus, sauber machen, trocknen lassen'},
+ {name:'Sandbad auffrischen',every:30,info:'trockenen Sand oder Erde nachfüllen'},
+ {name:'Gesundheits-Check',every:30,info:'jedes Huhn kurz anschauen und abtasten'}];
+let te=null;
+function openTask(id){
+ const c=cfg(),t=id?c.tasks.find(x=>x.id===id):{name:'',every:1,rot:7,start:today()};if(!t)return;
+ te={id:id||''};const ov=$('#ov');
+ ov.innerHTML='<form class="card grid" id="fTask" role="dialog" aria-modal="true" aria-label="Aufgabe">'+
+  '<h3>'+(id?'Aufgabe ändern':'Neue Aufgabe')+'</h3>'+
+  '<label class="mut sm">Was ist zu tun?<input id="tkName" required maxlength="40" value="'+esc(t.name)+'" placeholder="z. B. Füttern"></label>'+
+  '<div><div class="mut sm">Wie oft?</div><div class="chips" id="tkOft">'+[1,7,14,30,90].map(n=>'<button type="button" class="chip" data-oft="'+n+'">'+oftTxt(n)+'</button>').join('')+'</div>'+
+  '<label class="mut sm row" style="gap:8px;margin-top:8px;flex-wrap:nowrap">oder alle <input type="number" id="tkEvery" min="1" inputmode="numeric" value="'+(t.every|0)+'" style="width:90px"> Tage</label></div>'+
+  '<label class="mut sm">Wie oft hintereinander macht es dieselbe Person?<input type="number" id="tkRot" min="1" inputmode="numeric" value="'+(t.rot|0)+'"></label>'+
+  '<label class="mut sm">Startet am<input type="date" id="tkStart" value="'+esc(t.start)+'"></label>'+
+  '<p id="tkSum" style="margin:0;background:var(--yolk2);border-radius:12px;padding:10px 12px"></p>'+
+  '<button class="pri">'+(id?'Speichern':'Hinzufügen')+'</button>'+
+  (id?'<button type="button" class="x" data-deltask>Aufgabe löschen</button>':'')+
+  '<button type="button" data-close>Abbrechen</button></form>';
+ ov.hidden=false;taskSum();$('#tkName').focus();
+ $('#fTask').addEventListener('input',taskSum);
+ $('#fTask').addEventListener('submit',async e=>{e.preventDefault();const c=cfg(),name=$('#tkName').value.trim();if(!name)return;
+  const v={name,every:Math.max(1,Math.round(num($('#tkEvery').value))),rot:Math.max(1,Math.round(num($('#tkRot').value))),start:$('#tkStart').value||today()};
+  if(te.id){const t=c.tasks.find(x=>x.id===te.id);if(!t)return;Object.assign(t,v)}else c.tasks.push(Object.assign({id:uid()},v));
+  if(await saveCfg(c)){closeOv();flash('Gespeichert.')}});
+}
+function taskSum(){const e=Math.max(1,Math.round(num($('#tkEvery').value))),r=Math.max(1,Math.round(num($('#tkRot').value))),n=$('#tkName').value.trim()||'Diese Aufgabe';
+ document.querySelectorAll('#tkOft .chip').forEach(b=>b.classList.toggle('mine',+b.dataset.oft===e));
+ const s=$('#tkStart').value;
+ const o=oftTxt(e);$('#tkSum').textContent=n+': '+o[0].toLowerCase()+o.slice(1)+'. '+(r===1?'Jedes Mal ist jemand anderes dran.':'Dieselbe Person macht es '+r+'× hintereinander'+(e*r%7===0?' ('+(e*r===7?'eine Woche':e*r/7+' Wochen')+')':'')+', dann ist die nächste dran.')+(s?' Startet am '+fmt(s):'')}
 
 /* Hühner: Avatar, Foto, Bearbeiten */
 const FARBEN=[['weiss','Weiß','#fffaf0','#e6dccb','#2e2a25'],['braun','Braun','#c98d5f','#a96d42','#2e2a25'],['rot','Rotbraun','#8a3b1e','#6c2c15','#f4e9dc'],['gold','Gold','#e8a531','#c98a1f','#2e2a25'],['grau','Grau','#a5aab0','#868b91','#2e2a25'],['schwarz','Schwarz','#2b2420','#4a403a','#f4e9dc']];
@@ -502,6 +612,78 @@ function openHen(id){
 }
 function henPrev(){if(!ed)return;$('#edAv').innerHTML=henAv({foto:ed.foto,farbe:ed.farbe},true);$('#edNoFoto').hidden=!ed.foto;
  document.querySelectorAll('#edSw .sw').forEach(b=>b.classList.toggle('on',!ed.foto&&b.dataset.farbe===ed.farbe))}
+/* Notfall-Karte */
+const NF_DEF={
+ aerzte:[
+  {name:'Tierarztpraxis Wöhrmann, Nagold',tel:'0176 41630113',info:'Behandelt laut Website Hobby-Geflügel (Hühner, Wachteln, Gänse, Enten), auch vor Ort. Termine nur nach Anruf, Notfälle auch am Wochenende nach Absprache. Neuhausenstraße 22, 72202 Nagold.'},
+  {name:'Tierärzte Klink & Dühnen, Gärtringen',tel:'07034 23437',info:'Nächste Praxis. Hühner werden auf der Website nicht erwähnt, also vorher fragen. Unter der Nummer erfährt man auch, welche Praxis gerade Notdienst hat. Böblinger Straße 5, 71116 Gärtringen.'},
+  {name:'Veterinäramt Landkreis Böblingen',tel:'07031 663-1468',info:'Bei Verdacht auf Geflügelpest melden (siehe unten). Nummer bitte einmal prüfen.'},
+  {name:'Tierseuchenkasse BW (Geflügelgesundheitsdienst)',tel:'0711 9673-621',info:'Beratung zur Tiergesundheit, Mo–Fr 8–14 Uhr.'}],
+ schluessel:'',
+ fuchs:'Ruhig bleiben, Hühner in den Stall treiben, Tür schließen.\nHühner zählen. Fehlt eins: Hecken und Umgebung absuchen.\nVerletzte Hühner getrennt, ruhig und warm setzen, Tierarzt anrufen.\nZaun und Stall auf Lücken oder Grabstellen prüfen und notdürftig sichern.\nIn der Gruppe Bescheid geben.',
+ seuche:'Mehrere Hühner plötzlich tot oder schwer krank? Dann besteht Verdacht auf Geflügelpest.\nTote Tiere nur mit Handschuhen anfassen, kühl und verschlossen aufbewahren, nicht wegwerfen.\nVeterinäramt anrufen. Bei Verdacht muss man es melden.\nStall nur mit eigenen Stallschuhen betreten, Hände waschen.',
+ sonst:''};
+const nfGet=()=>Object.assign(JSON.parse(JSON.stringify(NF_DEF)),S.hof.notfall?JSON.parse(JSON.stringify(S.hof.notfall)):{});
+const telHref=t=>'tel:'+String(t).replace(/[^0-9+]/g,'');
+const steps=t=>String(t||'').split('\n').map(s=>s.trim()).filter(Boolean);
+function openNotfall(){
+ const n=nfGet(),ov=$('#ov'),blk=(tit,t)=>'<h3 style="margin-top:8px">'+tit+'</h3>'+(steps(t).length?'<ol>'+steps(t).map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>':'<p class="mut sm" style="margin:0">Noch nicht eingetragen. Tippe unten auf „Bearbeiten“.</p>');
+ ov.innerHTML='<div class="card grid" role="dialog" aria-modal="true" aria-label="Notfall">'+
+  '<h3 style="font-size:26px">Notfall</h3>'+
+  '<div>'+n.aerzte.map(a=>'<div class="nf"><div><b>'+esc(a.name)+'</b>'+(a.info?'<div class="sm mut">'+esc(a.info)+'</div>':'')+'</div>'+(a.tel?'<a class="btn pri" href="'+esc(telHref(a.tel))+'">Anrufen: '+esc(a.tel)+'</a>':'')+'</div>').join('')+'</div>'+
+  blk('Wo ist der Schlüssel?',n.schluessel)+blk('Fuchs oder Marder war da',n.fuchs)+blk('Plötzlich tote oder schwer kranke Hühner',n.seuche)+(steps(n.sonst).length?blk('Sonstiges',n.sonst):'')+
+  '<p class="mut sm" style="margin:0">Kontakte von den Websites der Praxen und Ämter, Stand Dezember 2026. Ruft am besten einmal vorher an und fragt, ob Hühner behandelt werden.</p>'+
+  '<button type="button" data-nfedit>Bearbeiten</button><button type="button" data-close>Schließen</button></div>';
+ ov.hidden=false;ov.querySelector('.card').scrollTop=0}
+function openNotfallEdit(){
+ const n=nfGet(),ov=$('#ov'),row=(a,i)=>'<div class="nfe" data-ai="'+i+'"><input data-k="name" placeholder="Name" value="'+esc(a.name)+'" aria-label="Name"><input data-k="tel" type="tel" placeholder="Telefon" value="'+esc(a.tel)+'" aria-label="Telefon"><textarea data-k="info" placeholder="Hinweise, Adresse" aria-label="Hinweise" style="min-height:70px">'+esc(a.info)+'</textarea><button type="button" class="x" data-nfdel>Kontakt entfernen</button></div>';
+ ov.innerHTML='<form class="card grid" id="fNf" role="dialog" aria-modal="true" aria-label="Notfall bearbeiten"><h3 style="font-size:24px">Notfall bearbeiten</h3>'+
+  '<div class="mut sm">Tierärzte und Ämter</div><div class="grid" id="nfA" style="gap:10px">'+n.aerzte.map(row).join('')+'</div><button type="button" data-nfadd>+ Kontakt</button>'+
+  '<label class="mut sm">Wo ist der Schlüssel? (eine Sache pro Zeile)<textarea id="nfS">'+esc(n.schluessel)+'</textarea></label>'+
+  '<label class="mut sm">Fuchs oder Marder war da (ein Schritt pro Zeile)<textarea id="nfF" style="min-height:150px">'+esc(n.fuchs)+'</textarea></label>'+
+  '<label class="mut sm">Plötzlich tote oder schwer kranke Hühner<textarea id="nfK" style="min-height:150px">'+esc(n.seuche)+'</textarea></label>'+
+  '<label class="mut sm">Sonstiges, z. B. wer Hühner einfangen kann<textarea id="nfO">'+esc(n.sonst)+'</textarea></label>'+
+  '<button class="pri">Speichern</button><button type="button" data-notfall>Abbrechen</button></form>';
+ ov.hidden=false;
+ $('#fNf').addEventListener('submit',async e=>{e.preventDefault();
+  const aerzte=[...document.querySelectorAll('#nfA .nfe')].map(r=>({name:r.querySelector('[data-k=name]').value.trim(),tel:r.querySelector('[data-k=tel]').value.trim(),info:r.querySelector('[data-k=info]').value.trim()})).filter(a=>a.name||a.tel);
+  if(await put('hof','notfall',{aerzte,schluessel:$('#nfS').value.trim(),fuchs:$('#nfF').value.trim(),seuche:$('#nfK').value.trim(),sonst:$('#nfO').value.trim()})){flash('Gespeichert.');openNotfall()}});
+}
+
+/* Huhn-Detail: Status und Gesundheits-Tagebuch */
+const STATUS=[['','Legt normal'],['mauser','Mauser'],['legepause','Legepause'],['brueten','Brütet'],['krank','Krank']];
+const ARTEN=[['beob','Beobachtung'],['behand','Behandlung'],['tierarzt','Tierarzt'],['status','Status']];
+const stLabel=s=>(STATUS.find(x=>x[0]===s)||['',''])[1];
+const pausing=()=>Object.values(S.huehner).filter(h=>h.status);
+function pauseNote(){const P=pausing();if(!P.length)return '';
+ return '<p class="stp" style="display:block;border-radius:14px;padding:10px 14px;margin:0 0 12px;font-size:15px">Gerade Pause: '+P.map(h=>esc(h.name)+' ('+esc(stLabel(h.status))+')').join(', ')+'. Weniger Eier sind dann normal.</p>'}
+let hd=null;
+function openHenDetail(id){
+ const h=S.huehner[id];if(!h)return;hd={id,foto:''};const T=today();
+ const L=Object.entries(S.gesundheit).filter(([,g])=>g.huhn===id).sort((a,b)=>String(b[1].date).localeCompare(String(a[1].date)));
+ const ov=$('#ov');
+ ov.innerHTML='<div class="card grid" role="dialog" aria-modal="true" aria-label="'+esc(h.name)+'">'+
+  '<div class="row" style="gap:14px;align-items:center;flex-wrap:nowrap">'+henAv(h,true)+'<div><h3 style="font-size:24px">'+esc(h.name)+'</h3><div class="mut sm">'+[h.rasse?esc(h.rasse):'',h.geb?'geschlüpft '+esc(fmt(h.geb))+pd(h.geb).getFullYear():''].filter(Boolean).join(' · ')+'</div></div></div>'+
+  '<div><div class="mut sm">Wie geht es ihr gerade?</div><div class="chips">'+STATUS.map(s=>'<button type="button" class="chip'+((h.status||'')===s[0]?' on':'')+'" data-st="'+s[0]+'">'+s[1]+'</button>').join('')+'</div>'+
+  (h.status?'<div class="mut sm" style="margin-top:6px">'+esc(stLabel(h.status))+' seit '+esc(fmt(h.statusSeit||T))+' ('+Math.max(0,diff(h.statusSeit||T,T))+' Tage)</div>':'')+'</div>'+
+  '<h3 style="margin-top:6px">Gesundheits-Tagebuch</h3>'+
+  '<form id="fLog" class="grid" style="gap:8px"><div class="row" style="flex-wrap:nowrap"><select id="lgArt" aria-label="Art">'+ARTEN.filter(a=>a[0]!=='status').map(a=>'<option value="'+a[0]+'">'+a[1]+'</option>').join('')+'</select><input type="date" id="lgD" value="'+T+'" aria-label="Datum"></div>'+
+  '<input id="lgT" required maxlength="300" placeholder="Was war? z. B. Milben behandelt" aria-label="Eintrag">'+
+  '<div class="row"><button type="button" data-lgfoto>Foto dazu</button><span id="lgPrev"></span><button class="pri" style="flex:1">Eintragen</button></div><input type="file" accept="image/*" id="lgFile" hidden></form>'+
+  '<div>'+(L.length?L.map(([k,g])=>'<div class="logi"><div><div class="mut sm">'+esc(fmt(g.date))+pd(g.date).getFullYear()+' · '+esc((ARTEN.find(a=>a[0]===g.art)||['','Eintrag'])[1])+(g.by?' · '+esc(g.by):'')+'</div><div>'+esc(g.text)+'</div></div><button class="x" data-dellog="'+esc(k)+'" aria-label="Eintrag löschen">✕</button>'+(okFoto(g.foto)?'<img src="'+g.foto+'" alt="">':'')+'</div>').join(''):'<p class="mut sm" style="margin:0">Noch keine Einträge.</p>')+'</div>'+
+  '<button type="button" data-edh="'+esc(id)+'">Name, Foto und Daten ändern</button>'+
+  '<button type="button" data-close>Schließen</button></div>';
+ ov.hidden=false;ov.querySelector('.card').scrollTop=0;
+ $('#lgFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f||!hd)return;
+  try{hd.foto=await shrink(f);$('#lgPrev').innerHTML='<img src="'+hd.foto+'" alt="" style="width:44px;height:44px;border-radius:10px;object-fit:cover;display:block">'}catch(x){flash('Das Foto konnte nicht geladen werden.')}});
+ $('#fLog').addEventListener('submit',async e=>{e.preventDefault();const t=$('#lgT').value.trim();if(!t||!hd)return;
+  const id=hd.id;if(await put('gesundheit',uid(),{huhn:id,date:$('#lgD').value||today(),art:$('#lgArt').value,text:t,foto:hd.foto,by:me()}))openHenDetail(id)});
+}
+async function setStatus(v){if(!hd)return;const id=hd.id,h=S.huehner[id];if(!h||(h.status||'')===v)return;
+ const T=today();
+ if(!(await put('huehner',id,Object.assign({},h,{status:v,statusSeit:v?T:''}))))return;
+ await put('gesundheit',uid(),{huhn:id,date:T,art:'status',text:v?stLabel(v)+' begonnen':'Legt wieder normal'+(h.status?' ('+stLabel(h.status)+' vorbei)':''),by:me()});
+ openHenDetail(id)}
 /* Foto quadratisch zuschneiden und auf 320 px verkleinern, damit es klein in der Datenbank liegt */
 function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();
  im.onload=()=>{const s=Math.min(im.naturalWidth,im.naturalHeight),c=document.createElement('canvas');c.width=c.height=320;
@@ -522,9 +704,6 @@ form('#fBuy',async()=>{const kg=num($('#buyKg').value),e=num($('#buyEur').value)
 form('#fStock',()=>put('hof','vorrat',{kg:num($('#stKg').value),date:today()}));
 form('#fExp',()=>put('ausgaben',uid(),{date:today(),text:$('#exT').value.trim(),eur:num($('#exE').value),by:me()}));
 form('#fPer',()=>{const n=$('#pName').value.trim(),c=cfg();if(!n||c.people.includes(n)){flash('Name fehlt oder gibt es schon.');return false}c.people.push(n);return saveCfg(c)});
-$('#tAdd').onclick=()=>{const c=cfg();c.tasks.push({id:uid(),name:'Neue Aufgabe',every:1,rot:7,start:today()});saveCfg(c)};
-$('#tList').addEventListener('change',e=>{const el=e.target,box=el.closest('[data-ti]');if(!box)return;const c=cfg(),t=c.tasks[+box.dataset.ti];if(!t)return;const f=el.dataset.f;
- t[f]=f==='every'||f==='rot'?Math.max(1,Math.round(num(el.value))):el.value;if(f==='name'&&!t.name.trim())t.name='Aufgabe';el.blur();saveCfg(c)});
 $('#cG').addEventListener('change',e=>{const c=cfg();c.g=Math.max(0,Math.round(num(e.target.value)));saveCfg(c)});
 $('#cTime').addEventListener('change',e=>{const c=cfg();c.time=e.target.value||'07:00';saveCfg(c)});
 $('#me').addEventListener('change',e=>{meName=e.target.value;try{localStorage.setItem('stallplan-me',meName)}catch(x){}render()});
