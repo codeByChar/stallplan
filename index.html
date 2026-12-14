@@ -4,27 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stallplan</title>
-<meta name="theme-color" content="#ffc83d">
+<meta name="theme-color" content="#cddab8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Stallplan">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#18110a);--card:light-dark(#ffffff,#271c10);--line:light-dark(#ecdcb8,#3e2e1b);--ink:light-dark(#2a1a0c,#f8eedc);--mut:light-dark(#6e5a44,#c9b597);--yolk:#ffc83d;--yolk2:light-dark(#fff0c4,#3a2a10);--red:light-dark(#cf3424,#ff6b55);--ok:light-dark(#2f7a3a,#7fd28b)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f6ef,#141a15);--card:light-dark(#ffffff,#1e261f);--line:light-dark(#dfe4d2,#33402f);--ink:light-dark(#22382a,#eef2e6);--mut:light-dark(#5f6f60,#aab5a3);--yolk:light-dark(#cddab8,#2c3a29);--yolk2:light-dark(#e9eedc,#253024);--acc:light-dark(#c9870f,#e8b44a);--red:light-dark(#b4432f,#ef8a74);--ok:light-dark(#3f7246,#8cc995)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-h1,h2,h3,.big{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.05;margin:0}
-h2{font-size:26px;margin:28px 0 12px}h3{font-size:19px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;letter-spacing:.01em;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3,.big{font-family:Jost,system-ui,sans-serif;font-weight:400;letter-spacing:-.01em;line-height:1.05;margin:0}
+h2{font-size:26px;margin:32px 0 14px}h3{font-size:19px;font-weight:500}b,strong{font-weight:500}
 button,input,select{font:inherit;font-size:16px;color:inherit}
-button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:0 16px;background:var(--yolk2);font-weight:700}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:0 16px;background:var(--yolk2);font-weight:500}
 button.pri{background:var(--ink);color:var(--bg)}
-input,select{min-height:44px;border:2px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);width:100%}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px}
+input,select{min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);width:100%}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:18px}
 .mut{color:var(--mut)}.sm{font-size:14px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .grid{display:grid;gap:12px}
@@ -36,12 +36,12 @@ section[hidden]{display:none}
 <body>
 
 <style>
-header{background:var(--yolk);color:#2a1a0c;padding:18px 16px 0;overflow:hidden}
+header{background:var(--yolk);color:var(--ink);padding:18px 16px 0;overflow:hidden}
 .hd{max-width:760px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
 header h1{font-size:44px}
-header .sub{font-weight:700;margin:6px 0 12px}
-header select{background:#fff8e2;border-color:#2a1a0c;color:#2a1a0c;max-width:220px}
-header label{display:flex;gap:8px;align-items:center;font-weight:700;margin-bottom:18px;flex-wrap:wrap}
+header .sub{font-weight:500;margin:6px 0 12px}
+header select{background:var(--card);border-color:var(--ink);color:var(--ink);max-width:220px}
+header label{display:flex;gap:8px;align-items:center;font-weight:500;margin-bottom:18px;flex-wrap:wrap}
 .hen{width:150px;height:140px;display:block}
 @media(max-width:420px){.hen{width:108px;height:102px}header h1{font-size:36px}}
 #note{max-width:760px;margin:10px auto 0;padding:0 16px}
@@ -57,19 +57,18 @@ header label{display:flex;gap:8px;align-items:center;font-weight:700;margin-bott
    </label>
   </div>
   <svg class="hen" viewBox="0 0 160 150" aria-hidden="true">
-   <ellipse cx="80" cy="146" rx="70" ry="8" fill="#e0a92a"/>
-   <path d="M30 70c-14-6-22-26-14-40 10 8 22 10 30 22z" fill="#8a4b1e"/>
-   <path d="M34 62c-10-12-8-30 4-38 4 12 12 20 14 32z" fill="#b2662a"/>
-   <ellipse cx="78" cy="92" rx="50" ry="40" fill="#fff8ea" stroke="#2a1a0c" stroke-width="4"/>
-   <path d="M58 88c10 18 34 22 48 8" fill="none" stroke="#2a1a0c" stroke-width="4" stroke-linecap="round"/>
-   <circle cx="112" cy="50" r="24" fill="#fff8ea" stroke="#2a1a0c" stroke-width="4"/>
-   <path d="M98 30c-2-12 8-16 12-8 2-12 14-12 14-2 8-6 16 2 10 10z" fill="#cf3424" stroke="#2a1a0c" stroke-width="3"/>
-   <path d="M134 48l18 6-18 6z" fill="#f29a1a" stroke="#2a1a0c" stroke-width="3" stroke-linejoin="round"/>
-   <path d="M130 62c4 10 0 16-6 14-2-6 0-10 6-14z" fill="#cf3424" stroke="#2a1a0c" stroke-width="3"/>
-   <circle cx="120" cy="46" r="4" fill="#2a1a0c"/>
-   <path d="M66 130v12M90 130v12M60 142h12M84 142h12" stroke="#f29a1a" stroke-width="5" stroke-linecap="round"/>
-   <ellipse cx="22" cy="134" rx="9" ry="12" fill="#fff8ea" stroke="#2a1a0c" stroke-width="3"/>
-   <ellipse cx="140" cy="136" rx="8" ry="10" fill="#f6dfb6" stroke="#2a1a0c" stroke-width="3"/>
+   <ellipse cx="80" cy="144" rx="66" ry="6" fill="#b4c49b"/>
+   <path d="M36 84c-16-6-24-26-16-42 12 6 24 14 30 28z" fill="#e6dfca"/>
+   <ellipse cx="78" cy="96" rx="50" ry="38" fill="#fffdf6"/>
+   <path d="M56 92c8 20 34 24 50 10-14 2-34-2-50-10z" fill="#e6dfca"/>
+   <circle cx="110" cy="56" r="23" fill="#fffdf6"/>
+   <circle cx="100" cy="34" r="7" fill="#d4644c"/><circle cx="110" cy="30" r="8" fill="#d4644c"/><circle cx="120" cy="35" r="6.5" fill="#d4644c"/>
+   <path d="M131 52q11 3 13 6-3 3-13 4z" fill="#e3a23e"/>
+   <ellipse cx="128" cy="68" rx="4" ry="6" fill="#d4644c"/>
+   <circle cx="119" cy="52" r="3.2" fill="#22382a"/><circle cx="120.2" cy="50.8" r="1" fill="#fff"/>
+   <path d="M68 132v10M90 132v10" stroke="#e3a23e" stroke-width="5" stroke-linecap="round"/>
+   <ellipse cx="20" cy="134" rx="8" ry="10.5" fill="#fbf6ec"/>
+   <ellipse cx="142" cy="135" rx="7.5" ry="9.5" fill="#e8d2b0"/>
   </svg>
  </div>
 </header>
@@ -79,8 +78,8 @@ header label{display:flex;gap:8px;align-items:center;font-weight:700;margin-bott
 
 <style>
 .tasks{display:grid;gap:10px;margin-top:12px}
-.task{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--bg);border:2px solid var(--line)}
-.task.mine{border-color:var(--red)}
+.task{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--bg);border:1.5px solid var(--line)}
+.task.mine{background:var(--yolk2)}.task.fin{background:transparent}.task.fin b{color:var(--mut)}
 .task b{display:block;font-size:17px}
 .task button.done{background:transparent;color:var(--ok);border:2px solid var(--ok)}
 .counter{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;gap:10px;margin-top:10px}
@@ -89,7 +88,7 @@ header label{display:flex;gap:8px;align-items:center;font-weight:700;margin-bott
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
 @media(min-width:640px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .stat .big{font-size:34px;margin-top:4px}
-.warn{background:var(--red);color:#fff;border-radius:16px;padding:12px 16px;font-weight:700;margin-top:12px}
+.warn{background:light-dark(#fbf0d6,#3a3018);color:var(--ink);border:1.5px solid var(--acc);border-radius:16px;padding:12px 16px;font-weight:500;margin-top:12px}
 </style>
 <section id="heute">
  <div class="card" style="margin-top:18px">
@@ -114,11 +113,11 @@ header label{display:flex;gap:8px;align-items:center;font-weight:700;margin-bott
 </section>
 
 <style>
-.day{padding:12px 0;border-bottom:2px solid var(--line)}
-.day.now h3{color:var(--red)}
+.day{padding:12px 0;border-bottom:1.5px solid var(--line)}
+.day.now h3{color:var(--acc)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.chip{background:var(--card);border:2px solid var(--line);font-weight:600;text-align:start;line-height:1.2;padding:6px 12px}
-.chip.mine{border-color:var(--red);background:var(--yolk2)}
+.chip{background:var(--card);border:1.5px solid var(--line);font-weight:500;text-align:start;line-height:1.2;padding:6px 12px}
+.chip.mine{border-color:var(--ink);background:var(--yolk2)}
 .chip i{font-style:normal;color:var(--mut);font-size:13px;display:block}
 #ov{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:16px;z-index:9}
 #ov[hidden]{display:none}#login[hidden]{display:none!important}
@@ -134,7 +133,7 @@ header label{display:flex;gap:8px;align-items:center;font-weight:700;margin-bott
 <style>
 .bars{display:grid;gap:6px;margin-top:12px}
 .bar{display:grid;grid-template-columns:76px minmax(0,1fr) 32px;gap:8px;align-items:center;font-size:14px}
-.bar span{display:block;height:22px;border-radius:8px;background:var(--yolk);min-width:3px}
+.bar span{display:block;height:22px;border-radius:8px;background:var(--acc);min-width:3px}
 .bar b{text-align:end}
 </style>
 <section id="eier" hidden>
@@ -157,19 +156,20 @@ header label{display:flex;gap:8px;align-items:center;font-weight:700;margin-bott
 .item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start}
 .x{background:transparent;color:var(--red);padding:0 10px}
 .prog{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0}
-.prog span{display:block;height:100%;background:var(--red)}
+.prog span{display:block;height:100%;background:var(--acc)}
+.hen-av{width:64px;height:64px;border-radius:50%;object-fit:cover;border:1.5px solid var(--line);background:var(--yolk2);display:block;flex:none}
+.hen-av.lg{width:120px;height:120px}
+.hitem{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:start;width:100%;font-weight:400;line-height:1.5;padding:14px}
+.hitem .ed{color:var(--mut);font-size:14px;font-weight:500}
+.sw{width:44px;height:44px;border-radius:50%;padding:0;border:3px solid var(--line)}
+.sw.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--card) inset}
+#ov form{max-height:calc(100vh - 32px);overflow:auto}
 </style>
 <section id="huehner" hidden>
  <h2>Hühner <span class="mut" id="hN"></span></h2>
+ <p class="mut sm" style="margin-top:-6px">Tippe auf ein Huhn, um es zu bearbeiten oder ein Foto hinzuzufügen.</p>
  <div class="list" id="hList"></div>
- <form class="card grid" id="fHen" style="margin-top:12px">
-  <h3>Huhn hinzufügen</h3>
-  <input id="hName" placeholder="Name" required maxlength="40">
-  <input id="hRasse" placeholder="Rasse (optional)" maxlength="40">
-  <label class="mut sm">Geschlüpft am (optional)<input type="date" id="hGeb"></label>
-  <input id="hNotiz" placeholder="Notiz, z. B. Gesundheit (optional)" maxlength="200">
-  <button class="pri">Hinzufügen</button>
- </form>
+ <button class="pri" data-edh="" style="margin-top:12px;width:100%">+ Huhn hinzufügen</button>
  <h2>Brut</h2>
  <p class="mut sm" style="margin-top:-6px">Hühnerküken schlüpfen nach etwa 21 Tagen.</p>
  <div class="list" id="bList"></div>
@@ -233,13 +233,13 @@ header label{display:flex;gap:8px;align-items:center;font-weight:700;margin-bott
 </main>
 
 <style>
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav a{display:grid;place-items:center;gap:2px;padding:8px 2px;color:var(--mut);text-decoration:none;font-size:12px;font-weight:700;min-height:60px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1.5px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav a{display:grid;place-items:center;gap:2px;padding:8px 2px;color:var(--mut);text-decoration:none;font-size:12px;font-weight:500;min-height:60px}
 nav a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav a.on{color:var(--ink);background:var(--yolk2)}
-#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;z-index:10;max-width:90vw}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:500;z-index:10;max-width:90vw}
 #toast[hidden]{display:none}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:14px;font-weight:700;text-decoration:none;background:var(--yolk2);color:inherit}.btn.pri{background:var(--ink);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:14px;font-weight:500;text-decoration:none;background:var(--yolk2);color:inherit}.btn.pri{background:var(--ink);color:var(--bg)}
 </style>
 <nav>
  <a href="#heute"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/></svg>Heute</a>
@@ -297,7 +297,7 @@ const cfg=()=>Object.assign(JSON.parse(JSON.stringify(DEF)),S.hof.config?JSON.pa
 let meName='';try{meName=localStorage.getItem('stallplan-me')||''}catch(e){}
 const me=()=>cfg().people.includes(meName)?meName:'';
 
-function flash(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(flash.t);flash.t=setTimeout(()=>el.hidden=true,2600)}
+function flash(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(flash.t);flash.t=setTimeout(()=>el.hidden=true,4500)}
 function note(t){$('#note').innerHTML=t?'<p>'+esc(t)+'</p>':''}
 /* Datenbank: eine Tabelle "docs" mit Spalten coll, id, data */
 async function put(c,id,data){
@@ -341,7 +341,7 @@ function rToday(){
   const list=c.tasks.filter(t=>due(t,T));
   box.innerHTML=list.length?list.map(t=>{
    const w=who(t,T),k=T+'_'+t.id,dn=S.erledigt[k];
-   return '<div class="task'+(w&&w===m?' mine':'')+'"><div><b>'+esc(t.name)+'</b><span class="mut">'+(w===m?'Du bist dran':esc(w))+'</span></div>'+
+   return '<div class="task'+(w&&w===m?' mine':'')+(dn?' fin':'')+'"><div><b>'+esc(t.name)+'</b><span class="mut">'+(w===m?'Du bist dran':esc(w))+'</span></div>'+
    (dn?'<button class="done" data-undo="'+esc(k)+'">✓ '+esc(dn.by||'')+' '+esc(dn.at||'')+'</button>':'<button class="pri" data-done="'+esc(t.id)+'">Erledigt</button>')+'</div>'}).join('')
    :'<p class="mut" style="margin:0">Heute steht nichts an.</p>';
  }
@@ -351,7 +351,7 @@ function rToday(){
  $('#sQ').textContent=h?Math.round(w/(h*7)*100)+' %':'–';
  const st=stock(),per=h*c.g/1000,days=per>0&&st!==null?Math.floor(st/per):null;
  $('#sF').textContent=days===null?'–':days+' Tage';
- $('#feedWarn').innerHTML=days!==null&&days<7?'<div class="warn">Futter wird knapp: noch etwa '+days+' Tage. <a href="#futter" style="color:#fff">Futterkauf erfassen</a></div>':'';
+ $('#feedWarn').innerHTML=days!==null&&days<7?'<div class="warn">Futter wird knapp: noch etwa '+days+' Tage. <a href="#futter" style="color:inherit">Futterkauf erfassen</a></div>':'';
 }
 function rPlan(){
  const T=today(),c=cfg(),m=me(),only=$('#onlyMe').checked;let h='';
@@ -377,8 +377,8 @@ function rEier(){
 function rHuehner(){
  const T=today(),H=Object.entries(S.huehner).sort((a,b)=>String(a[1].name).localeCompare(String(b[1].name)));
  $('#hN').textContent='('+H.length+')';
- $('#hList').innerHTML=H.length?H.map(([id,h])=>'<div class="card item"><div><b>'+esc(h.name)+'</b>'+(h.rasse?' <span class="mut">· '+esc(h.rasse)+'</span>':'')+
-  (h.geb?'<div class="mut sm">geschlüpft '+esc(fmt(h.geb))+pd(h.geb).getFullYear()+'</div>':'')+(h.notiz?'<div class="sm">'+esc(h.notiz)+'</div>':'')+'</div><button class="x" data-delh="'+esc(id)+'" aria-label="'+esc(h.name)+' entfernen">✕</button></div>').join('')
+ $('#hList').innerHTML=H.length?H.map(([id,h])=>'<button class="card hitem" data-edh="'+esc(id)+'" aria-label="'+esc(h.name)+' bearbeiten">'+henAv(h)+'<div><b>'+esc(h.name)+'</b>'+(h.rasse?' <span class="mut">· '+esc(h.rasse)+'</span>':'')+
+  (h.geb?'<div class="mut sm">geschlüpft '+esc(fmt(h.geb))+pd(h.geb).getFullYear()+'</div>':'')+(h.notiz?'<div class="sm">'+esc(h.notiz)+'</div>':'')+'</div><span class="ed">Bearbeiten</span></button>').join('')
   :'<p class="mut">Noch keine Hühner eingetragen.</p>';
  const B=Object.entries(S.brut).sort((a,b)=>String(b[1].start).localeCompare(String(a[1].start)));
  $('#bList').innerHTML=B.length?B.map(([id,b])=>{const day=diff(b.start,T)+1,pc=Math.min(100,Math.max(0,day/21*100));
@@ -435,7 +435,11 @@ document.addEventListener('click',async e=>{
  if(d.done){const T=today();const t=cfg().tasks.find(x=>x.id===d.done);await put('erledigt',T+'_'+d.done,{by:me()||who(t,T),at:now()})}
  else if(d.undo)await del('erledigt',d.undo);
  else if(d.swap)openSwap(...d.swap.split('|'));
- else if(d.delh)await del('huehner',d.delh);
+ else if(d.edh!==undefined)openHen(d.edh);
+ else if(d.farbe){ed.farbe=d.farbe;ed.foto='';henPrev()}
+ else if(d.pickfoto!==undefined)$('#edFile').click();
+ else if(d.nofoto!==undefined){ed.foto='';henPrev()}
+ else if(d.delhen!==undefined){const h=S.huehner[ed.id];if(h&&confirm((h.name||'Dieses Huhn')+' wirklich entfernen? Das geht nicht rückgängig.')){const id=ed.id;closeOv();await del('huehner',id)}}
  else if(d.delb)await del('brut',d.delb);
  else if(d.dele)await del('ausgaben',d.dele);
  else if(d.delp){const c=cfg();c.people.splice(+d.delp,1);await saveCfg(c)}
@@ -452,14 +456,65 @@ function openSwap(dt,tid){
   c.people.map(p=>'<button class="chip'+(p===who(t,dt)?' mine':'')+'" data-pick="'+esc(p)+'">'+esc(p)+'</button>').join('')+'</div>'+
   (S.tausch[dt+'_'+tid]?'<button data-pick="">Zurück zum normalen Plan</button>':'')+'<button data-close>Abbrechen</button></div>';
  ov.hidden=false;ov.querySelector('button').focus()}
-function closeOv(){$('#ov').hidden=true;$('#ov').innerHTML=''}
+function closeOv(){$('#ov').hidden=true;$('#ov').innerHTML='';ed=null}
+
+/* Hühner: Avatar, Foto, Bearbeiten */
+const FARBEN=[['weiss','Weiß','#fffaf0','#e6dccb','#2e2a25'],['braun','Braun','#c98d5f','#a96d42','#2e2a25'],['rot','Rotbraun','#8a3b1e','#6c2c15','#f4e9dc'],['gold','Gold','#e8a531','#c98a1f','#2e2a25'],['grau','Grau','#a5aab0','#868b91','#2e2a25'],['schwarz','Schwarz','#2b2420','#4a403a','#f4e9dc']];
+const okFoto=f=>typeof f==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(f);
+function henAv(h,lg){
+ const cl='hen-av'+(lg?' lg':'');
+ if(okFoto(h.foto))return '<img class="'+cl+'" src="'+h.foto+'" alt="">';
+ const f=FARBEN.find(f=>f[0]===h.farbe)||FARBEN[0],b=f[2],w=f[3],e=f[4];
+ return '<svg class="'+cl+'" viewBox="4 8 152 152" aria-hidden="true"><path d="M36 84c-16-6-24-26-16-42 12 6 24 14 30 28z" fill="'+w+'"/><ellipse cx="78" cy="96" rx="50" ry="38" fill="'+b+'"/>'+
+  '<path d="M56 92c8 20 34 24 50 10-14 2-34-2-50-10z" fill="'+w+'"/><circle cx="110" cy="56" r="23" fill="'+b+'"/>'+
+  '<circle cx="100" cy="34" r="7" fill="#c8503c"/><circle cx="110" cy="30" r="8" fill="#c8503c"/><circle cx="120" cy="35" r="6.5" fill="#c8503c"/>'+
+  '<path d="M131 52q11 3 13 6-3 3-13 4z" fill="#e2a246"/><ellipse cx="128" cy="68" rx="4" ry="6" fill="#c8503c"/>'+
+  '<circle cx="119" cy="52" r="3.6" fill="'+e+'"/><path d="M68 132v10M90 132v10" stroke="#e2a246" stroke-width="5" stroke-linecap="round"/></svg>'}
+let ed=null;
+function openHen(id){
+ const h=id?S.huehner[id]:{};if(id&&!h)return;
+ ed={id:id||'',foto:okFoto(h.foto)?h.foto:'',farbe:h.farbe||'weiss'};
+ const ov=$('#ov');
+ ov.innerHTML='<form class="card grid" id="fHenEd" role="dialog" aria-modal="true" aria-label="'+(id?'Huhn bearbeiten':'Neues Huhn')+'">'+
+  '<h3>'+(id?esc(h.name)+' bearbeiten':'Neues Huhn')+'</h3>'+
+  '<div class="row" style="align-items:center;gap:14px"><span id="edAv"></span><div class="grid" style="flex:1 1 140px;gap:8px">'+
+   '<button type="button" data-pickfoto>Foto wählen</button><button type="button" data-nofoto id="edNoFoto">Foto entfernen</button>'+
+   '<input type="file" accept="image/*" id="edFile" hidden></div></div>'+
+  '<div><div class="mut sm">Kein Foto? Dann Avatar-Farbe wählen:</div><div class="chips" id="edSw">'+
+   FARBEN.map(f=>'<button type="button" class="sw" data-farbe="'+f[0]+'" style="background:'+f[2]+'" aria-label="'+f[1]+'" title="'+f[1]+'"></button>').join('')+'</div></div>'+
+  '<label class="mut sm">Name<input id="edName" required maxlength="40" value="'+esc(h.name)+'"></label>'+
+  '<label class="mut sm">Rasse (optional)<input id="edRasse" maxlength="40" value="'+esc(h.rasse)+'"></label>'+
+  '<label class="mut sm">Geschlüpft am (optional)<input type="date" id="edGeb" value="'+esc(h.geb)+'"></label>'+
+  '<label class="mut sm">Notiz, z. B. Gesundheit (optional)<input id="edNotiz" maxlength="200" value="'+esc(h.notiz)+'"></label>'+
+  '<button class="pri" id="edSave">'+(id?'Speichern':'Hinzufügen')+'</button>'+
+  (id?'<button type="button" class="x" data-delhen>Huhn entfernen</button>':'')+
+  '<button type="button" data-close>Abbrechen</button></form>';
+ ov.hidden=false;henPrev();$('#edName').focus();
+ $('#edFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  const sb=$('#edSave');sb.disabled=true;sb.textContent='Foto wird vorbereitet …';
+  try{ed.foto=await shrink(f);henPrev()}catch(x){flash('Das Foto konnte nicht geladen werden.')}
+  sb.disabled=false;sb.textContent=ed.id?'Speichern':'Hinzufügen'});
+ $('#fHenEd').addEventListener('submit',async e=>{e.preventDefault();const name=$('#edName').value.trim();if(!name)return;
+  const id=ed.id||uid(),old=S.huehner[id]||{};
+  const data=Object.assign({},old,{name,rasse:$('#edRasse').value.trim(),geb:$('#edGeb').value,notiz:$('#edNotiz').value.trim(),farbe:ed.farbe,foto:ed.foto});
+  const sb=$('#edSave');sb.disabled=true;
+  if(await put('huehner',id,data)){closeOv();flash('Gespeichert.')}else sb.disabled=false});
+}
+function henPrev(){if(!ed)return;$('#edAv').innerHTML=henAv({foto:ed.foto,farbe:ed.farbe},true);$('#edNoFoto').hidden=!ed.foto;
+ document.querySelectorAll('#edSw .sw').forEach(b=>b.classList.toggle('on',!ed.foto&&b.dataset.farbe===ed.farbe))}
+/* Foto quadratisch zuschneiden und auf 320 px verkleinern, damit es klein in der Datenbank liegt */
+function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();
+ im.onload=()=>{const s=Math.min(im.naturalWidth,im.naturalHeight),c=document.createElement('canvas');c.width=c.height=320;
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,320,320);
+  x.drawImage(im,(im.naturalWidth-s)/2,(im.naturalHeight-s)/2,s,s,0,0,320,320);URL.revokeObjectURL(u);
+  let q=.8,d=c.toDataURL('image/jpeg',q);while(d.length>60000&&q>.35){q-=.15;d=c.toDataURL('image/jpeg',q)}ok(d)};
+ im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeOv()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden)closeOv()});
 
 /* Formulare */
 const form=(id,fn)=>$(id).addEventListener('submit',async e=>{e.preventDefault();if(await fn()!==false)e.target.reset();render()});
 form('#fEgg',()=>put('eier',$('#egD').value,{n:Math.max(0,Math.round(num($('#egN').value))),by:me()}));
-form('#fHen',()=>put('huehner',uid(),{name:$('#hName').value.trim(),rasse:$('#hRasse').value.trim(),geb:$('#hGeb').value,notiz:$('#hNotiz').value.trim()}));
 form('#fBrut',()=>put('brut',uid(),{start:$('#bStart').value,n:Math.round(num($('#bN').value)),notiz:$('#bNotiz').value.trim()}));
 form('#fBuy',async()=>{const kg=num($('#buyKg').value),e=num($('#buyEur').value),T=today(),st=stock()||0;
  if(!(await put('hof','vorrat',{kg:st+kg,date:T})))return false;
