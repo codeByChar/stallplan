@@ -41,17 +41,19 @@ header{background:var(--yolk);color:var(--ink);padding:18px 16px 0;overflow:hidd
 .hd{max-width:760px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
 header h1{font-size:44px}
 header .sub{font-weight:500;margin:6px 0 12px}
-.nfb{background:var(--card);border:1.5px solid var(--ink);color:var(--ink);display:inline-flex;gap:8px;align-items:center}
+.hd{position:relative}
+.nfb{position:absolute;top:0;right:0;z-index:1;background:var(--card);border:1.5px solid var(--ink);color:var(--ink);display:inline-flex;gap:8px;align-items:center;font-size:15px;padding:0 14px}
 .nfb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
 header select{background:var(--card);border-color:var(--ink);color:var(--ink);max-width:220px}
 header label{display:flex;gap:8px;align-items:center;font-weight:500;margin-bottom:18px;flex-wrap:wrap}
-.hen{width:150px;height:140px;display:block}
+.hen{width:130px;height:122px;display:block;margin-top:52px}
 @media(max-width:420px){.hen{width:108px;height:102px}header h1{font-size:36px}}
 #note{max-width:760px;margin:10px auto 0;padding:0 16px}
 #note p{margin:0;background:var(--yolk2);border-radius:12px;padding:10px 14px;font-size:14px}
 </style>
 <header>
  <div class="hd">
+  <button type="button" class="nfb" data-notfall><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>Notfall</button>
   <div>
    <h1>Stallplan</h1>
    <div class="sub" id="today">&nbsp;</div>
@@ -59,7 +61,6 @@ header label{display:flex;gap:8px;align-items:center;font-weight:500;margin-bott
     <label for="me" style="margin:0">Ich bin
      <select id="me"><option value="">– wählen –</option></select>
     </label>
-    <button type="button" class="nfb" data-notfall><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>Notfall</button>
    </div>
   </div>
   <svg class="hen" viewBox="0 0 160 150" aria-hidden="true">
